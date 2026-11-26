@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* --- Local Fonts: Thmanyah Sans & Display --- */
+@font-face {
+  font-family: "thmanyahSans";
+  src: url("/fonts/sans/thmanyahsans-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahSans";
+  src: url("/fonts/sans/thmanyahsans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahSans";
+  src: url("/fonts/sans/thmanyahsans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahSans";
+  src: url("/fonts/sans/thmanyahsans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahSans";
+  src: url("/fonts/sans/thmanyahsans-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahDisplay";
+  src: url("/fonts/display/thmanyahserifdisplay-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahDisplay";
+  src: url("/fonts/display/thmanyahserifdisplay-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahDisplay";
+  src: url("/fonts/display/thmanyahserifdisplay-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahDisplay";
+  src: url("/fonts/display/thmanyahserifdisplay-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "thmanyahDisplay";
+  src: url("/fonts/display/thmanyahserifdisplay-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* --- Typography --- */
+  --font-main: "thmanyahSans", sans-serif;
+  --font-display: "thmanyahDisplay", serif;
+
+  /* Active Font Sizes */
+  --text-sm: 0.875rem;          /* Used in navigation/buttons */
+  --text-base: 1rem;            /* Used in primary buttons */
+  --text-heading-sm: 2.25rem;   /* Used in H2 (36px) */
+  --text-hero: clamp(2.45rem, 4.35vw, 3.9rem); /* Dynamic Hero size */
+
+  /* Font Weights */
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Line Heights */
+  --leading-button: 1.25;
+  --leading-hero: 1.2;
+  --leading-heading: 1.5;
+
+  /* --- Colors --- */
+  --color-primary: #ffffff;     /* Brand White */
+  --color-primary-hover: rgba(255, 255, 255, 0.88);
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-text-muted: rgba(255, 255, 255, 0.7);
+  --color-glass-bg: rgba(255, 255, 255, 0.12);
+  --color-surface: #39393d;
+
+  /* --- Spacing --- */
+  --space-sm: 6px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 24px;
+  --space-xxl: 36px;
+
+  /* --- Rounded Corners --- */
+  --radius-full: 9999px;
+  --radius-none: 0px;
+
+  /* --- Effects --- */
+  --blur-glass: 10px;
+  --shadow-text: 0 2.4px 4.8px rgba(0, 0, 0, 0.25);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-main);
+  font-feature-settings: "salt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Core Utility Classes Used on Page */
+.font-main {
+  font-family: var(--font-main);
+  font-feature-settings: "salt" 1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-feature-settings: "salt" 1;
+}
+
+.btn-pill {
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease-in-out;
+}
+
+.glass-effect {
+  background-color: var(--color-glass-bg);
+  backdrop-filter: blur(var(--blur-glass));
+  -webkit-backdrop-filter: blur(var(--blur-glass));
+}
+
+.text-hero {
+  font-size: var(--text-hero);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-hero);
+  text-shadow: var(--shadow-text);
+}
+
+/* Mobile Hamburger Button */
+.menu-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-btn .line {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: currentColor;
+  transition: transform 0.2s ease-in-out, opacity 0.2s;
+  transform-origin: center;
+}
+
+.menu-btn .line.top {
+  transform: translateY(0);
+}
+
+.menu-btn .line.bottom {
+  transform: translateY(0);
+}
+
+.menu-btn.is-open .line.top {
+  transform: translateY(3px) rotate(45deg);
+}
+
+.menu-btn.is-open .line.bottom {
+  transform: translateY(-3px) rotate(-45deg);
+}
+
+@media (min-width: 768px) {
+  .menu-btn {
+    display: none !important;
+  }
+}
