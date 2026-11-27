@@ -1,9 +1,9 @@
-import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
-import About from "@/components/About";
-import Sectors from "@/components/Sectors";
-import Locations from "@/components/Locations";
-import FAQ from "@/components/FAQ";
+import Hero from "@/components/home/Hero";
+import Stats from "@/components/home/Stats";
+import About from "@/components/home/About";
+import Sectors from "@/components/home/Sectors";
+import Locations from "@/components/home/Locations";
+import FAQ from "@/components/home/FAQ";
 
 export default function Home() {
   return (

@@ -103,7 +103,7 @@
 
   /* --- Colors --- */
   --color-primary: #ffffff;     /* Brand White */
-  --color-primary-hover: rgba(255, 255, 255, 0.88);
+  --color-primary-hover: #d0d2d8;
   --color-black: #000000;
   --color-white: #ffffff;
   --color-text-muted: rgba(255, 255, 255, 0.7);
@@ -150,6 +150,14 @@ body {
   font-feature-settings: "salt" 1;
 }
 
+.aspect-4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.contact-scroll-body {
+  max-height: 80vh;
+}
+
 .btn-pill {
   border-radius: var(--radius-full);
   display: inline-flex;
@@ -159,7 +167,6 @@ body {
 }
 
 .glass-effect {
-  background-color: var(--color-glass-bg);
   backdrop-filter: blur(var(--blur-glass));
   -webkit-backdrop-filter: blur(var(--blur-glass));
 }
