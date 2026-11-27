@@ -25,9 +25,10 @@ export interface Product {
 }
 
 const ALL_BADGES: BadgeId[] = [...BADGE_ORDER];
+const SEMI_FINI_BADGES: BadgeId[] = BADGE_ORDER.filter((b) => b !== "whiteLabel");
 const DEFAULT_RESPONSE = "خلال 24 ساعة";
 
-export const PRODUCTS: Product[] = [
+const RAW_PRODUCTS: Product[] = [
   {
     slug: "matelas-roule",
     nameFr: "Matelas roulé en mousse polyuréthane",
@@ -62,7 +63,7 @@ export const PRODUCTS: Product[] = [
       { label: "وسم المنتج", value: "يمكن وضع علامة العميل" },
     ],
     trust: {
-      moq: "20 قطعة",
+      moq: "الجملة فقط",
       responseTime: DEFAULT_RESPONSE,
       leadTime: "3 إلى 7 أيام، والطلبات الخاصة 7 إلى 15 يومًا",
     },
@@ -82,7 +83,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         q: "ما الحد الأدنى للطلب؟",
-        a: "20 قطعة، ويمكن الاتفاق على كمية أقل للتجربة.",
+        a: "البيع بالجملة فقط، ويمكن الاتفاق على كمية تجريبية مناسبة.",
       },
     ],
   },
@@ -120,7 +121,7 @@ export const PRODUCTS: Product[] = [
       { label: "وسم المنتج", value: "يمكن وضع علامة العميل" },
     ],
     trust: {
-      moq: "20 قطعة",
+      moq: "الجملة فقط",
       responseTime: DEFAULT_RESPONSE,
       leadTime: "3 إلى 7 أيام، والطلبات الخاصة 7 إلى 15 يومًا",
     },
@@ -173,7 +174,7 @@ export const PRODUCTS: Product[] = [
       { label: "وسم المنتج", value: "يمكن وضع علامة العميل" },
     ],
     trust: {
-      moq: "20 قطعة",
+      moq: "الجملة فقط",
       responseTime: DEFAULT_RESPONSE,
       leadTime: "7 إلى 15 يومًا",
     },
@@ -1009,6 +1010,11 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
+
+export const PRODUCTS: Product[] = RAW_PRODUCTS.map((product) => ({
+  ...product,
+  badges: product.stage === "fini" ? ALL_BADGES : SEMI_FINI_BADGES,
+}));
 
 export function getProductBySlug(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);

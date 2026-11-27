@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Add01Icon,
@@ -18,6 +19,61 @@ import {
   formatPhoneGrouped,
   type ContactGroupId,
 } from "@/data/service_comercial";
+
+const panelVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    x: 24,
+    y: 18,
+    filter: "blur(8px)",
+  },
+  visible: {
+    opacity: 1,
+    x: 0,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.45,
+      ease: "easeOut",
+    },
+  },
+  exit: {
+    opacity: 0,
+    x: 24,
+    y: 18,
+    filter: "blur(8px)",
+    transition: {
+      duration: 0.25,
+      ease: "easeIn",
+    },
+  },
+};
+
+const mobileSheetVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+    filter: "blur(8px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.45,
+      ease: "easeOut",
+    },
+  },
+  exit: {
+    opacity: 0,
+    y: 18,
+    filter: "blur(8px)",
+    transition: {
+      duration: 0.25,
+      ease: "easeIn",
+    },
+  },
+};
 
 interface FloatingContactCardProps {
   groupIds: ContactGroupId[];
@@ -52,7 +108,7 @@ export default function FloatingContactCard({
 
         return (
           <div key={gid} className="flex flex-col gap-3 rounded-2xl bg-neutral-800/70 p-3.5">
-            {groupIds.length > 1 ? (
+            {groupIds.length > 1 && (
               <button
                 type="button"
                 aria-expanded={isGroupOpen}
@@ -68,49 +124,45 @@ export default function FloatingContactCard({
                   strokeWidth={2}
                 />
               </button>
-            ) : (
-              <div className="text-sm font-bold text-white">
-                <BidiText text={group.title} />
-              </div>
             )}
 
             {isGroupOpen && (
               <div className="flex flex-col gap-3">
                 {group.branches.map((branch) => (
                   <div key={branch.name} className="flex flex-col gap-2">
-                    <div className="text-xs font-medium text-white/60">
+                    <div className="text-sm font-semibold text-white/90">
                       <BidiText text={branch.name} />
                     </div>
                     <div className="flex flex-col gap-2">
                       {branch.phones.map((phone) => (
                         <div
                           key={phone}
-                          className="flex flex-col gap-1.5 rounded-xl bg-neutral-900 p-2.5"
+                          className="flex flex-row items-center justify-between gap-2 rounded-xl bg-neutral-900 p-2.5"
                         >
-                          <span
-                            dir="ltr"
-                            className="text-right text-2xl font-bold tabular-nums tracking-wide text-white"
-                          >
-                            {formatPhoneGrouped(phone)}
-                          </span>
-                          <div className="flex flex-row items-center gap-2">
+                          <div className="flex flex-row items-center gap-1.5 shrink-0">
                             <a
                               href={`tel:${phone}`}
-                              className="btn-pill flex-1 gap-1.5 bg-white px-3 py-1.5 text-xs font-bold text-black hover:bg-white/90"
+                              aria-label="اتصال"
+                              className="btn-pill h-7 w-7 bg-white text-black hover:bg-white/90"
                             >
                               <HugeiconsIcon icon={CallIcon} size={14} strokeWidth={2} />
-                              <span>اتصال</span>
                             </a>
                             <a
                               href={buildWhatsAppUrl(phone, whatsappMessage)}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="btn-pill flex-1 gap-1.5 bg-white/12 px-3 py-1.5 text-xs font-bold text-white hover:bg-white hover:text-black"
+                              aria-label="واتساب"
+                              className="btn-pill h-7 w-7 bg-white/12 text-white hover:bg-white hover:text-black"
                             >
                               <HugeiconsIcon icon={Message01Icon} size={14} strokeWidth={2} />
-                              <span>واتساب</span>
                             </a>
                           </div>
+                          <span
+                            dir="ltr"
+                            className="whitespace-nowrap text-right text-base font-bold tabular-nums tracking-normal text-white"
+                          >
+                            {formatPhoneGrouped(phone)}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -147,16 +199,24 @@ export default function FloatingContactCard({
           />
         </button>
 
-        {desktopExpanded && (
-          <div className="contact-scroll-body flex w-80 flex-col gap-3 overflow-y-auto rounded-l-3xl bg-neutral-900 p-4 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-lg font-bold text-white">
-                <BidiText text="اتصل بنا (Contact)" />
-              </h3>
-            </div>
-            {renderGroupList()}
-          </div>
-        )}
+        <AnimatePresence>
+          {desktopExpanded && (
+            <motion.div
+              variants={panelVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="contact-scroll-body flex w-88 flex-col gap-3 overflow-y-auto rounded-l-3xl bg-neutral-900 p-4 shadow-2xl"
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-lg font-bold text-white">
+                  <BidiText text="اتصل بنا (Contact)" />
+                </h3>
+              </div>
+              {renderGroupList()}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </aside>
 
       {/* Mobile Bottom Bar */}
@@ -172,35 +232,41 @@ export default function FloatingContactCard({
       </div>
 
       {/* Mobile Bottom Sheet */}
-      {mobileSheetOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="اتصل بنا"
-          className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-sm md:hidden"
-          onClick={() => setMobileSheetOpen(false)}
-        >
+      <AnimatePresence>
+        {mobileSheetOpen && (
           <div
-            className="contact-scroll-body flex w-full flex-col gap-4 overflow-y-auto rounded-t-3xl bg-neutral-900 p-5"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-label="اتصل بنا"
+            className="fixed inset-0 z-50 flex flex-col justify-end bg-black/75 backdrop-blur-sm md:hidden"
+            onClick={() => setMobileSheetOpen(false)}
           >
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-xl font-bold text-white">
-                <BidiText text="اتصل بنا (Contact)" />
-              </h3>
-              <button
-                type="button"
-                onClick={() => setMobileSheetOpen(false)}
-                aria-label="إغلاق"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white"
-              >
-                <HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={2} />
-              </button>
-            </div>
-            {renderGroupList()}
+            <motion.div
+              variants={mobileSheetVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="contact-scroll-body flex w-full flex-col gap-4 overflow-y-auto rounded-t-3xl bg-neutral-900 p-5"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-center justify-between">
+                <h3 className="font-display text-xl font-bold text-white">
+                  <BidiText text="اتصل بنا (Contact)" />
+                </h3>
+                <button
+                  type="button"
+                  onClick={() => setMobileSheetOpen(false)}
+                  aria-label="إغلاق"
+                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white"
+                >
+                  <HugeiconsIcon icon={Cancel01Icon} size={18} strokeWidth={2} />
+                </button>
+              </div>
+              {renderGroupList()}
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </>
   );
 }

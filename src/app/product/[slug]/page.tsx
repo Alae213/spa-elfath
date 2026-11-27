@@ -10,12 +10,11 @@ import {
   TruckDeliveryIcon,
 } from "@hugeicons/core-free-icons";
 import BidiText from "@/components/ui/BidiText";
-import Description from "@/components/product/Description";
 import FadedHero from "@/components/ui/FadedHero";
 import FloatingContactCard from "@/components/product/FloatingContactCard";
 import ProductCard from "@/components/product/ProductCard";
-import ProductFAQ from "@/components/product/ProductFAQ";
 import ProductGallery from "@/components/product/ProductGallery";
+import ProductTabs from "@/components/product/ProductTabs";
 import {
   PRODUCTS,
   getProductBySlug,
@@ -67,7 +66,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const similarProducts = getSimilarProducts(product, 4);
+  const similarProducts = getSimilarProducts(product, 3);
   const packagingRows = [...product.packaging, ...DEFAULT_PACKAGING];
 
   const productJsonLd = {
@@ -127,7 +126,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
           className="flex flex-col gap-8 lg:flex-row lg:items-start"
         >
           {/* Physical Left Column: Gallery + Key Info */}
-          <div dir="rtl" className="flex w-full flex-col gap-6 lg:w-5/12">
+          <div dir="rtl" className="flex w-full flex-col gap-6 lg:w-1/2">
             <ProductGallery slug={product.slug} title={product.titleAr} />
 
             {/* Alibaba-style Key Info Card */}
@@ -141,9 +140,9 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 </p>
               </div>
 
-              {/* Trust Numbers Row (4 cells, Pure Flexbox) */}
+              {/* Trust Numbers Row (3 cells, Pure Flexbox) */}
               <div className="-mx-1.5 flex flex-wrap">
-                <div className="w-1/2 p-1.5">
+                <div className="w-1/3 p-1.5">
                   <div className="flex h-full flex-col gap-1 rounded-2xl bg-neutral-800/80 p-3">
                     <span className="text-base font-bold text-white">
                       <BidiText text={product.trust.moq} />
@@ -153,7 +152,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     </span>
                   </div>
                 </div>
-                <div className="w-1/2 p-1.5">
+                <div className="w-1/3 p-1.5">
                   <div className="flex h-full flex-col gap-1 rounded-2xl bg-neutral-800/80 p-3">
                     <span className="text-base font-bold text-white">
                       <BidiText text={product.trust.responseTime} />
@@ -163,17 +162,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                     </span>
                   </div>
                 </div>
-                <div className="w-1/2 p-1.5">
-                  <div className="flex h-full flex-col gap-1 rounded-2xl bg-neutral-800/80 p-3">
-                    <span className="text-base font-bold text-white">
-                      <BidiText text={product.trust.leadTime} />
-                    </span>
-                    <span className="text-xs text-white/60">
-                      <BidiText text="مدة التصنيع (Lead time)" />
-                    </span>
-                  </div>
-                </div>
-                <div className="w-1/2 p-1.5">
+                <div className="w-1/3 p-1.5">
                   <div className="flex h-full flex-col gap-1 rounded-2xl bg-neutral-800/80 p-3">
                     <span dir="ltr" className="text-right text-base font-bold text-white">
                       {SITE.yearsInBusiness}
@@ -204,26 +193,14 @@ export default async function ProductDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Physical Right Column: Title, Description, Variants, Attributes, Packaging */}
-          <div dir="rtl" className="flex w-full flex-col gap-6 lg:w-7/12">
-            {/* Title + Static OEM Badge */}
+          {/* Physical Right Column: Title & Variants */}
+          <div dir="rtl" className="flex w-full flex-col gap-6 lg:w-1/2">
+            {/* Title */}
             <div className="flex flex-col items-start gap-3">
               <h1 className="font-display text-2xl font-bold leading-snug text-white md:text-4xl">
                 <BidiText text={product.titleAr} />
               </h1>
-              {product.customAvailable && (
-                <span className="inline-flex items-center rounded-full bg-white px-4 py-1.5 text-xs font-bold text-black">
-                  متوفر حسب الطلب
-                </span>
-              )}
             </div>
-
-            {/* Description (2-line collapsed with fade gradient) */}
-            <Description
-              commercial={product.description.commercial}
-              technical={product.description.technical}
-              usage={product.description.usage}
-            />
 
             {/* Variants (Pure Flexbox rows, informational only) */}
             <div className="flex flex-col gap-3 rounded-3xl bg-neutral-900 p-6">
@@ -257,65 +234,26 @@ export default async function ProductDetailPage({ params }: PageProps) {
                 ))}
               </div>
             </div>
-
-            {/* Key Attributes (Pure Flexbox 2-col rows) */}
-            <div className="flex flex-col gap-3 rounded-3xl bg-neutral-900 p-6">
-              <h2 className="font-display text-lg font-bold text-white md:text-xl">
-                المواصفات الأساسية
-              </h2>
-              <div className="flex flex-col gap-2">
-                {product.attributes.map((attr) => (
-                  <div
-                    key={attr.label}
-                    className="flex flex-row items-center gap-4 rounded-2xl bg-neutral-800/50 px-4 py-3"
-                  >
-                    <span className="w-1/3 shrink-0 text-sm font-medium text-white/65">
-                      <BidiText text={attr.label} />
-                    </span>
-                    <span className="flex-1 text-sm font-bold text-white">
-                      <BidiText text={attr.value} />
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Packaging and Delivery (Pure Flexbox 2-col rows) */}
-            <div className="flex flex-col gap-3 rounded-3xl bg-neutral-900 p-6">
-              <h2 className="font-display text-lg font-bold text-white md:text-xl">
-                التغليف والتسليم
-              </h2>
-              <div className="flex flex-col gap-2">
-                {packagingRows.map((row) => (
-                  <div
-                    key={`${row.label}-${row.value}`}
-                    className="flex flex-row items-center gap-4 rounded-2xl bg-neutral-800/50 px-4 py-3"
-                  >
-                    <span className="w-1/3 shrink-0 text-sm font-medium text-white/65">
-                      <BidiText text={row.label} />
-                    </span>
-                    <span className="flex-1 text-sm font-bold text-white">
-                      <BidiText text={row.value} />
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* 3. FAQ */}
-      <ProductFAQ items={product.faq} />
+      {/* 3. Tabs: Description, Key Attributes, Packaging & Delivery, FAQ */}
+      <ProductTabs
+        description={product.description}
+        attributes={product.attributes}
+        packagingRows={packagingRows}
+        faq={product.faq}
+      />
 
-      {/* 4. Similar Products */}
+      {/* 4. Similar Products (same 3-col grid layout as /product) */}
       <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-12 md:px-8">
         <h2 className="font-display text-2xl font-bold text-white md:text-3xl">
           منتجات مشابهة
         </h2>
         <div className="-mx-3 flex flex-wrap">
           {similarProducts.map((item) => (
-            <div key={item.slug} className="w-full p-3 sm:w-1/2 lg:w-1/4">
+            <div key={item.slug} className="w-full p-3 md:w-1/2 lg:w-1/3">
               <ProductCard product={item} />
             </div>
           ))}

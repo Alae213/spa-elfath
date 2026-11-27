@@ -19,7 +19,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const href = `/product/${product.slug}`;
 
   return (
-    <article className="flex h-full flex-col justify-between gap-4 rounded-3xl bg-transparent p-4 transition-colors duration-200 hover:bg-white/12">
+    <article className="flex h-full flex-col justify-between gap-4 rounded-3xl bg-white/7 p-4 transition-colors duration-200 hover:bg-white/12">
       <Link
         href={href}
         className="aspect-4-3 relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-neutral-800"

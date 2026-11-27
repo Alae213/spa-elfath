@@ -87,8 +87,8 @@
   --font-display: "thmanyahDisplay", serif;
 
   /* Active Font Sizes */
-  --text-sm: 0.875rem;          /* Used in navigation/buttons */
-  --text-base: 1rem;            /* Used in primary buttons */
+  --text-sm: 1rem;          /* Used in navigation/buttons */
+  --text-base: 1.25rem;            /* Used in primary buttons */
   --text-heading-sm: 2.25rem;   /* Used in H2 (36px) */
   --text-hero: clamp(2.45rem, 4.35vw, 3.9rem); /* Dynamic Hero size */
 
@@ -156,6 +156,14 @@ body {
 
 .contact-scroll-body {
   max-height: 80vh;
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+}
+
+.contact-scroll-body::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 .btn-pill {
