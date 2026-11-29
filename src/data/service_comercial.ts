@@ -37,34 +37,37 @@ export interface CommercialUnit {
  */
 export const COMMERCIAL_UNITS: readonly CommercialUnit[] = [
   {
+    id: "larbaa-blida",
+    unitName: "الأربعاء | بليدة",
+    entries: [
+      { department: "المصلحة التجارية | المسؤول التجاري", phone: "0560560143" },
+      { department: "المصلحة التجارية | الصوف الصناعي", phone: "0560301600" },
+      { department: "المصلحة التجارية | الإسفنج", phone: "0555060110" },
+      { department: "المصلحة التجارية | المراتب", phone: "0555053704" },
+      { department: "المصلحة التجارية | المراتب", phone: "0555053771" },
+    ],
+  },
+  {
+    id: "barika-unit-5",
+    unitName: "بريكة | الوحدة 5",
+    entries: [
+      { department: "المصلحة التجارية", phone: "0560251940" },
+      { department: "المصلحة التجارية", phone: "0555053714" },
+      { department: "المصلحة التجارية", phone: "0555053727" },
+    ],
+  },
+  {
     id: "barika-unit-1",
-    unitName: "بريكة — الوحدة 1",
+    unitName: "بريكة | الوحدة 1",
     entries: [
-      { department: "المصلحة التجارية (الإسفنج)", phone: "0555027877" },
-      { department: "المصلحة التجارية (الإسفنج)", phone: "0560963223" },
-      { department: "المصلحة التجارية (الإسفنج)", phone: "0555053747" },
-    ],
-  },
-  {
-    id: "barika-unit-2",
-    unitName: "بريكة — الوحدة 2",
-    entries: [
-      { department: "المصلحة التجارية (الأوات والجيوتكستيل)", phone: "0550898217" },
-      { department: "المصلحة التجارية (الأوات والجيوتكستيل)", phone: "0560952534" },
-    ],
-  },
-  {
-    id: "barika-unit-3",
-    unitName: "بريكة — الوحدة 3",
-    entries: [
-      { department: "المصلحة التجارية", phone: "0560113558" },
-      { department: "المصلحة التجارية", phone: "0550898200" },
-      { department: "المصلحة التجارية", phone: "0560255951" },
+      { department: "المصلحة التجارية", phone: "0555027877" },
+      { department: "المصلحة التجارية", phone: "0560963223" },
+      { department: "المصلحة التجارية", phone: "0555053747" },
     ],
   },
   {
     id: "barika-fiber",
-    unitName: "بريكة — وحدة الألياف",
+    unitName: "بريكة | وحدة الألياف",
     entries: [
       { department: "المصلحة التجارية (الألياف)", phone: "0561738459" },
       { department: "المصلحة التجارية (الألياف)", phone: "0555053780" },
@@ -73,32 +76,28 @@ export const COMMERCIAL_UNITS: readonly CommercialUnit[] = [
     ],
   },
   {
-    id: "barika-unit-5",
-    unitName: "بريكة — الوحدة 5",
+    id: "barika-unit-2",
+    unitName: "بريكة | الوحدة 2",
     entries: [
-      { department: "المصلحة التجارية (المنتجات النهائية)", phone: "0560251940" },
-      { department: "المصلحة التجارية (المنتجات النهائية)", phone: "0555053714" },
-      { department: "المصلحة التجارية (المنتجات النهائية)", phone: "0555053727" },
+      { department: "المصلحة التجارية", phone: "0550898217" },
+      { department: "المصلحة التجارية", phone: "0560952534" },
     ],
   },
   {
-    id: "larbaa-blida",
-    unitName: "الأربعاء — بليدة",
+    id: "barika-unit-3",
+    unitName: "بريكة | الوحدة 3",
     entries: [
-      { department: "المصلحة التجارية — المسؤول التجاري", phone: "0560560143" },
-      { department: "المصلحة التجارية — الصوف الصناعي", phone: "0560301600" },
-      { department: "المصلحة التجارية — الإسفنج", phone: "0555060110" },
-      { department: "المصلحة التجارية — المراتب", phone: "0555053704" },
-      { department: "المصلحة التجارية — الإسفنج والمراتب", phone: "0555053771" },
-      { department: "المصلحة التجارية — خدمة ما بعد البيع والشكاوى", phone: "0555027889" },
+      { department: "المصلحة التجارية", phone: "0560113558" },
+      { department: "المصلحة التجارية", phone: "0550898200" },
+      { department: "المصلحة التجارية", phone: "0560255951" },
     ],
   },
   {
     id: "oran",
     unitName: "وهران (Oran)",
     entries: [
-      { department: "المصلحة التجارية — الإسفنج والمراتب", phone: "0555053715" },
-      { department: "المصلحة التجارية — الإسفنج والمراتب", phone: "0555053716" },
+      { department: "المصلحة التجارية | الإسفنج والمراتب", phone: "0555053715" },
+      { department: "المصلحة التجارية | الإسفنج والمراتب", phone: "0555053716" },
     ],
   },
   {
@@ -111,7 +110,7 @@ export const COMMERCIAL_UNITS: readonly CommercialUnit[] = [
   },
   {
     id: "birkhadem-hq",
-    unitName: "الإدارة العامة — بئر خادم",
+    unitName: "الإدارة العامة | بئر خادم",
     entries: [
       { department: "استقبال وتوجيه", phone: "0560174472" },
       { department: "استقبال وتوجيه", phone: "0550951114" },
@@ -174,11 +173,11 @@ export interface FilterChipOption {
 }
 
 export const FAMILY_CHIPS: readonly FilterChipOption[] = [
-  { value: "all", label: "الكل (Tous)" },
+  { value: "all", label: "الكل" },
   { value: "final", label: "منتجات نهائية (Produits finis)" },
   { value: "semi-fini", label: "المنتجات الوسيطة (Semi-finis)" },
-  { value: "foam", label: "الإسفنج (Mousse)" },
-  { value: "ouate", label: "الأوات والألياف (Ouate & Fibres)" },
+  { value: "foam", label: "الإسفنج" },
+  { value: "ouate", label: "صوف الصناعي" },
 ];
 
 export type BadgeId =
@@ -214,8 +213,27 @@ export const DEFAULT_PACKAGING: readonly { label: string; value: string }[] = [
   { label: "التصدير (Export)", value: "تونس، ليبيا، موريتانيا، غرب أفريقيا" },
 ];
 
+export const PRODUCT_IMAGE_MAP: Record<string, string[]> = {
+  "matelas-roule": ["/product/matelas-mousse-roule.png"],
+  "matelas-ouvert": ["/product/matelas-mousse-ouvert.png"],
+  "matelas-a-ressorts": ["/product/Spring-mattresses.jpg"],
+  "couette": ["/product/couette.png"],
+  "parure-de-draps": ["/product/parure-de-drap.png"],
+  "oreiller": ["/product/oreiller.png"],
+  "bloc-de-mousse": ["/product/bloc-de-mousse.png"],
+  "plaques-de-mousse-confort": ["/product/matelas-mousse-nus.png"],
+  "geotextile": ["/product/geotextile.png"],
+  "rouleaux-douate": ["/product/rouleaux-de-ouate.png"],
+  "fibre-cardee": ["/product/fibre-cardee.png"],
+  "fibre-brute": ["/product/fibre-brute.png"],
+  "tissus-ouatine": ["/product/tissus-ouatine.png"],
+  "mousse-reconstituee": ["/product/mousse-reconstituee.png"],
+  "raqaiq-pet": ["/product/PET.jpg"],
+  "sifflet": ["/product/sifflet.png"],
+};
+
 export function getProductImages(slug: string): string[] {
-  return [1, 2, 3, 4].map((n) => `/images/products/${slug}-${n}.jpg`);
+  return PRODUCT_IMAGE_MAP[slug] || [];
 }
 
 export function formatPhoneGrouped(phone: string): string {

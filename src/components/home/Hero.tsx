@@ -41,7 +41,7 @@ const USER_CLICK_INTERVAL_MS = 10000;
 
 export default function Hero() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [slideDuration, setSlideDuration] = useState(SLIDE_INTERVAL_MS);
+  const [slideDuration, setSlideDuration] = useState(SLIDE_INTERVAL_MS + 2000);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -108,7 +108,12 @@ export default function Hero() {
       className="flex w-full flex-col px-4 pb-4 md:px-[24px] md:pb-[24px] pt-[22px]"
     >
       {/* Full-width responsive floating card aligned with navbar gutters */}
-      <div className="relative flex h-[calc(100svh-98px)] md:h-[calc(100svh-118px)] w-full flex-col items-center justify-center overflow-hidden rounded-[24px] md:rounded-[52px] bg-black shadow-[0_24px_70px_rgba(0,0,0,0.38)]">
+      <motion.div
+        initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
+        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+        transition={{ duration: 0.45, ease: "easeOut", delay: 0 }}
+        className="relative flex h-[calc(100svh-98px)] md:h-[calc(100svh-118px)] w-full flex-col items-center justify-center overflow-hidden rounded-[24px] md:rounded-[52px] bg-black shadow-[0_24px_70px_rgba(0,0,0,0.38)]"
+      >
         {/* Background Layer: Placeholder Video / Colors */}
         <div
           aria-hidden="true"
@@ -131,7 +136,12 @@ export default function Hero() {
           className="relative z-10 flex h-full w-full max-w-5xl flex-col items-center justify-center gap-6 px-4 py-8 text-center sm:gap-8 sm:px-6"
         >
           {/* Strict 2-Line Headline with Staggered Word-by-Word Animation */}
-          <div className="flex flex-col items-center justify-center">
+          <motion.div
+            initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 1.65 }}
+            className="flex flex-col items-center justify-center"
+          >
             <h1 className="font-display flex flex-col items-center justify-center text-[1.75rem] font-bold leading-[1.3] text-white drop-shadow-[0_2.4px_4.8px_rgba(0,0,0,0.25)] sm:text-[2.25rem] md:text-[3.25rem] lg:text-[4rem]">
               {/* Line 1: Static "أقوى" + Category Prefix */}
               <motion.span
@@ -211,12 +221,17 @@ export default function Hero() {
                 </motion.span>
               </motion.span>
             </h1>
-          </div>
+          </motion.div>
 
           {/* CTAs using reusable Button.tsx */}
-          <div className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row">
+          <motion.div
+            initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            transition={{ duration: 0.5, ease: "easeOut", delay: 1.9 }}
+            className="flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row"
+          >
             <Button
-              href="#contact"
+              href="/contact"
               variant="primary"
               size="lg"
               className="w-full sm:w-auto min-w-40"
@@ -231,13 +246,16 @@ export default function Hero() {
             >
               نبذة عنا
             </Button>
-          </div>
+          </motion.div>
         </div>
 
         {/* Interactive Pagination Indicators - Absolute at bottom of hero section */}
-        <div
+        <motion.div
           role="tablist"
           aria-label="مؤشرات العرض"
+          initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
+          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+          transition={{ duration: 0.45, ease: "easeOut", delay: 2.1 }}
           className="absolute bottom-6 z-20 flex flex-row items-center justify-center gap-1.5"
         >
           {HERO_SLIDES.map((slide, index) => {
@@ -258,8 +276,8 @@ export default function Hero() {
               />
             );
           })}
-        </div>
-      </div>
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

@@ -44,11 +44,10 @@ export default function ProductGallery({ slug, title }: ProductGalleryProps) {
     setTouchStartX(null);
   };
 
-  const isMainFailed = Boolean(failedMap[activeIndex]);
+  const isMainFailed = Boolean(failedMap[activeIndex]) || !images[activeIndex];
 
   return (
-    <div className="flex flex-col gap-3">
-      {/* Main Image */}
+    <div className="flex flex-row gap-3">
       <button
         type="button"
         onClick={() => {
@@ -57,7 +56,7 @@ export default function ProductGallery({ slug, title }: ProductGalleryProps) {
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         aria-label={`تكبير صورة ${title}`}
-        className="aspect-4-3 relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-3xl bg-neutral-900"
+        className="aspect-square relative flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-3xl bg-neutral-900"
       >
         {!isMainFailed ? (
           <img
@@ -76,42 +75,45 @@ export default function ProductGallery({ slug, title }: ProductGalleryProps) {
         )}
       </button>
 
-      {/* Thumbnail Strip */}
-      <div className="flex flex-row gap-2.5">
-        {images.map((src, idx) => {
-          const isSelected = idx === activeIndex;
-          const isThumbFailed = Boolean(failedMap[idx]);
-          return (
-            <button
-              key={src}
-              type="button"
-              onClick={() => setActiveIndex(idx)}
-              aria-label={`عرض الصورة ${idx + 1}`}
-              className={`aspect-4-3 flex flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-neutral-900 transition-opacity ${
-                isSelected ? "opacity-100 ring-2 ring-white" : "opacity-50 hover:opacity-80"
-              }`}
-            >
-              {!isThumbFailed ? (
-                <img
-                  src={src}
-                  alt={`${title} مصغرة ${idx + 1}`}
-                  onError={() =>
-                    setFailedMap((prev) => ({ ...prev, [idx]: true }))
-                  }
-                  className="h-full w-full object-cover"
-                />
-              ) : (
-                <HugeiconsIcon
-                  icon={Image01Icon}
-                  size={20}
-                  strokeWidth={1.5}
-                  className="text-white/30"
-                />
-              )}
-            </button>
-          );
-        })}
-      </div>
+      {images.length > 1 && (
+        <div className="flex flex-col flex-wrap gap-2">
+          {images.map((src, idx) => {
+            const isSelected = idx === activeIndex;
+            const isThumbFailed = Boolean(failedMap[idx]);
+            return (
+              <button
+                key={src}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                aria-label={`عرض الصورة ${idx + 1}`}
+                className={`aspect-square flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-neutral-900 transition-all sm:h-16 sm:w-16 ${
+                  isSelected
+                    ? "opacity-100 ring-2 ring-white/80"
+                    : "opacity-50 hover:opacity-80"
+                }`}
+              >
+                {!isThumbFailed ? (
+                  <img
+                    src={src}
+                    alt={`${title} مصغرة ${idx + 1}`}
+                    onError={() =>
+                      setFailedMap((prev) => ({ ...prev, [idx]: true }))
+                    }
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <HugeiconsIcon
+                    icon={Image01Icon}
+                    size={16}
+                    strokeWidth={1.5}
+                    className="text-white/30"
+                  />
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {/* Lightbox Modal */}
       {lightboxOpen && !isMainFailed && (
@@ -135,14 +137,16 @@ export default function ProductGallery({ slug, title }: ProductGalleryProps) {
             className="relative flex max-h-screen max-w-4xl items-center justify-center gap-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="الصورة السابقة"
-              className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white hover:bg-white hover:text-black"
-            >
-              <HugeiconsIcon icon={ArrowLeft01Icon} size={22} strokeWidth={2} />
-            </button>
+            {images.length > 1 && (
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="الصورة السابقة"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white hover:bg-white hover:text-black"
+              >
+                <HugeiconsIcon icon={ArrowLeft01Icon} size={22} strokeWidth={2} />
+              </button>
+            )}
 
             <img
               src={images[activeIndex]}
@@ -150,14 +154,16 @@ export default function ProductGallery({ slug, title }: ProductGalleryProps) {
               className="max-h-screen max-w-full rounded-2xl object-contain"
             />
 
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="الصورة التالية"
-              className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white hover:bg-white hover:text-black"
-            >
-              <HugeiconsIcon icon={ArrowRight01Icon} size={22} strokeWidth={2} />
-            </button>
+            {images.length > 1 && (
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="الصورة التالية"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/12 text-white hover:bg-white hover:text-black"
+              >
+                <HugeiconsIcon icon={ArrowRight01Icon} size={22} strokeWidth={2} />
+              </button>
+            )}
           </div>
         </div>
       )}

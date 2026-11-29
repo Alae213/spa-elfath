@@ -24,7 +24,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         href={href}
         className="aspect-4-3 relative flex w-full items-center justify-center overflow-hidden rounded-2xl bg-neutral-800"
       >
-        {!imgError ? (
+        {!imgError && thumbnail ? (
           <img
             src={thumbnail}
             alt={product.titleAr}

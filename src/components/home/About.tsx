@@ -27,7 +27,7 @@ const ABOUT_CARDS: AboutCardData[] = [
     description:
       "نحن الفتح شركة ذات أسهم تأسست عام 1984 وتنشط في مختلف قطاعات صناعية وإنشائية، يمتد حضورنا عبر كل ولايات الوطن ونتعامل مع شركاء في أكثر من ثلاثين دولة حول العالم.",
     buttonText: "نبذة عنا",
-    buttonHref: "#about",
+    buttonHref: "/about",
     icon: FactoryIcon,
   },
   {
@@ -35,7 +35,7 @@ const ABOUT_CARDS: AboutCardData[] = [
     description:
       "نحن المرجع الجزائري في تصنيع المراتب والمفروشات المنزلية، مراتبنا تجدها في كل بيوت الجزائريين و أغلب مستشفيات وفنادق الوطن.",
     buttonText: "تصفح الكتالوج",
-    buttonHref: "#products",
+    buttonHref: "/product?family=final",
     icon: BedDoubleIcon,
   },
   {
@@ -43,7 +43,7 @@ const ABOUT_CARDS: AboutCardData[] = [
     description:
       "نورد المواد الوسيطة لمصانع وورشات في الجزائر وخارجها بطاقة استيعاب صناعية تلبي الطلب المحلي والدولي.",
     buttonText: "كتالوج المواد الوسيطة",
-    buttonHref: "#raw-materials",
+    buttonHref: "/product?family=semi-fini",
     icon: ThreadIcon,
   },
   {
@@ -51,7 +51,7 @@ const ABOUT_CARDS: AboutCardData[] = [
     description:
       "نحن شركة الفتح للأشغال العمومية والري والبناء نمتلك أسطولاً من الآليات والمعدات الثقيلة المتطورة لتنفيذ مشاريع الطرق ومسارات السكك الحديدية والأشغال الهيدروليكية والبناء الصناعي والسكني، مع توفير خدمة تأجير العتاد للشركات والمشاريع.",
     buttonText: "نبذة عنا",
-    buttonHref: "#construction",
+    buttonHref: "/egtph",
     buttonClassName: "!bg-amber-600 !text-white hover:!bg-amber-500",
     icon: CraneIcon,
   },
@@ -113,14 +113,14 @@ function CardItem({
           <h3 className="font-display styled-font whitespace-pre-line text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl">
             {card.title}
           </h3>
-          <p className="max-w-xl text-sm leading-relaxed text-white/70 sm:text-base">
+          <p className="max-w-xl text-md leading-relaxed text-white/70 sm:text-base">
             {card.description}
           </p>
 
           {/* Action Button */}
           <Button
             href={card.buttonHref}
-            size="md"
+            size="lg"
             variant="primary"
             className={`gap-2 ${card.buttonClassName || ""}`}
           >

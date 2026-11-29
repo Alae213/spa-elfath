@@ -4,21 +4,41 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 import Button from "@/components/ui/Button";
 
 const NAV_LINKS = [
   { label: "الرئيسية", href: "/" },
   { label: "قطاعاتنا", href: "/#sectors" },
   { label: "منتجاتنا", href: "/product" },
-  { label: "مشاريعنا", href: "/#projects" },
-  { label: "التوظيف", href: "/#careers" },
+  { label: "مشاريعنا", href: "/projects" },
+  { label: "التوظيف", href: "/career" },
 ];
+
+const itemVariant: Variants = {
+  hidden: {
+    opacity: 0,
+    y: -14,
+    filter: "blur(8px)",
+  },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.45,
+      ease: "easeOut",
+      delay,
+    },
+  }),
+};
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const baseDelay = isHome ? 0.6 : 0.08;
+  const step = 0.12;
 
   const closeMenu = () => setIsOpen(false);
 
@@ -37,7 +57,13 @@ export default function Navbar() {
               - Mobile: Hamburger Menu + Logo
               - Desktop: Logo only
           */}
-          <div className="flex flex-row items-center gap-4">
+          <motion.div
+            custom={baseDelay}
+            variants={itemVariant}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-row items-center gap-4"
+          >
             {/* Mobile Hamburger Button (Strictly hidden on desktop: md:!hidden) */}
             <button
               type="button"
@@ -62,45 +88,72 @@ export default function Navbar() {
                 width={107}
                 height={34}
                 priority
-                className="h-[34px] w-auto"
+                className="h-[38px] w-auto"
               />
             </Link>
-          </div>
+          </motion.div>
 
           {/* In RTL (Left side of screen):
               - Desktop: Nav Links + CTAs grouped together
               - Mobile: Primary button "اتصل بنا"
           */}
           <div className="flex flex-row items-center gap-6 lg:gap-8">
-            {/* Desktop Navigation Links */}
+            {/* Desktop Navigation Links - Staggered link-by-link */}
             <div className="hidden flex-row items-center gap-6 md:flex lg:gap-8">
-              {NAV_LINKS.map((link) => (
-                <Link
+              {NAV_LINKS.map((link, idx) => (
+                <motion.div
                   key={link.label}
-                  href={link.href}
-                  className="text-md font-medium text-white/70 transition-colors duration-150 hover:text-white"
+                  custom={baseDelay + (idx + 1) * step}
+                  variants={itemVariant}
+                  initial="hidden"
+                  animate="visible"
                 >
-                  {link.label}
-                </Link>
+                  <Link
+                    href={link.href}
+                    className="text-md font-medium text-white/70 transition-colors duration-150 hover:text-white"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
               ))}
             </div>
 
-            {/* Desktop CTAs */}
+            {/* Desktop CTAs: Secondary then Main CTA */}
             <div className="hidden flex-row items-center gap-3 md:flex">
-              <Button href="#about" variant="secondary" size="md">
-                نبذة عنا
-              </Button>
-              <Button href="#contact" variant="primary" size="md">
-                اتصل بنا
-              </Button>
+              <motion.div
+                custom={baseDelay + (NAV_LINKS.length + 1) * step}
+                variants={itemVariant}
+                initial="hidden"
+                animate="visible"
+              >
+                <Button href="#about" variant="secondary" size="md">
+                  نبذة عنا
+                </Button>
+              </motion.div>
+              <motion.div
+                custom={baseDelay + (NAV_LINKS.length + 2) * step}
+                variants={itemVariant}
+                initial="hidden"
+                animate="visible"
+              >
+                <Button href="/contact" variant="primary" size="md">
+                  اتصل بنا
+                </Button>
+              </motion.div>
             </div>
 
             {/* Mobile Primary Button (visible only on mobile, hidden on md+) */}
-            <div className="flex md:hidden">
-              <Button href="#contact" variant="primary" size="md">
+            <motion.div
+              custom={baseDelay + 0.16}
+              variants={itemVariant}
+              initial="hidden"
+              animate="visible"
+              className="flex md:hidden"
+            >
+              <Button href="/contact" variant="primary" size="md">
                 اتصل بنا
               </Button>
-            </div>
+            </motion.div>
           </div>
         </nav>
       </header>
@@ -151,7 +204,7 @@ export default function Navbar() {
                   نبذة عنا
                 </Button>
                 <Button
-                  href="#contact"
+                  href="/contact"
                   variant="primary"
                   size="lg"
                   onClick={closeMenu}

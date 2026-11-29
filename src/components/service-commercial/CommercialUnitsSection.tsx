@@ -1,7 +1,6 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { CallIcon, Message01Icon } from "@hugeicons/core-free-icons";
+import { WhatsappIcon } from "@hugeicons/core-free-icons";
 import BidiText from "@/components/ui/BidiText";
-import Button from "@/components/ui/Button";
 import {
   COMMERCIAL_UNITS,
   buildWhatsAppUrl,
@@ -31,45 +30,39 @@ export default function CommercialUnitsSection() {
                 <BidiText text={unit.unitName} />
               </h2>
 
-              <div className="flex flex-col gap-3">
-                {unit.entries.map((entry) => (
+              {/* Number items styled with large numbers and standard WhatsApp button */}
+              <div className="flex flex-col gap-2.5">
+                {unit.entries.map((entry, idx) => (
                   <div
-                    key={`${unit.id}-${entry.phone}`}
-                    className="flex flex-col gap-3 rounded-2xl bg-neutral-800/70 p-4 sm:flex-row sm:items-center sm:justify-between"
+                    key={`${unit.id}-${entry.phone}-${idx}`}
+                    className="flex flex-col gap-3 rounded-2xl bg-neutral-800/80 p-4 sm:flex-row sm:items-center sm:justify-between"
                   >
-                    <div className="flex flex-col gap-1">
-                      <span className="text-sm font-medium text-white/70">
+                    {/* Department name and large clickable phone number */}
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-xs font-medium text-white/60 sm:text-sm">
                         <BidiText text={entry.department} />
                       </span>
                       <a
                         href={`tel:${entry.phone}`}
                         dir="ltr"
-                        className="text-right text-2xl font-bold tabular-nums tracking-wide text-white transition-opacity hover:opacity-80 md:text-3xl"
+                        aria-label={`اتصال برقم ${entry.phone}`}
+                        className="text-right text-2xl font-bold tabular-nums tracking-wide text-white hover:underline underline-offset-4 active:opacity-75 sm:text-3xl"
                       >
                         {formatPhoneGrouped(entry.phone)}
                       </a>
                     </div>
 
-                    <div className="flex flex-row items-center gap-2">
-                      <Button
-                        href={`tel:${entry.phone}`}
-                        variant="primary"
-                        size="sm"
-                        className="gap-1.5"
-                      >
-                        <HugeiconsIcon icon={CallIcon} size={15} strokeWidth={2} />
-                        <span>اتصال</span>
-                      </Button>
-                      <Button
-                        href={buildWhatsAppUrl(entry.phone, DEFAULT_WHATSAPP_MSG)}
-                        variant="secondary"
-                        size="sm"
-                        className="gap-1.5"
-                      >
-                        <HugeiconsIcon icon={Message01Icon} size={15} strokeWidth={2} />
-                        <span>واتساب</span>
-                      </Button>
-                    </div>
+                    {/* Green WhatsApp Button with label */}
+                    <a
+                      href={buildWhatsAppUrl(entry.phone, DEFAULT_WHATSAPP_MSG)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`واتساب ${entry.department}`}
+                      className="btn-pill inline-flex shrink-0 items-center justify-center gap-2 bg-emerald-500/20 px-4 py-2.5 text-sm font-bold text-emerald-400 transition-all hover:bg-emerald-500 hover:text-white active:scale-95"
+                    >
+                      <HugeiconsIcon icon={WhatsappIcon} size={18} strokeWidth={2} />
+                      <span>WhatsApp</span>
+                    </a>
                   </div>
                 ))}
               </div>

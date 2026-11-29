@@ -6,9 +6,6 @@
 - **Stack**: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Framer Motion, `@hugeicons/react`.
 - **Locale**: Arabic RTL (`dir="rtl"`, `lang="ar"`). Custom fonts: Thmanyah Sans & Display (`public/fonts/`).
 
-## Writing Style
-- Follow the `unslop` skill instructions for all writing and text generation: keep language direct, plain, and free of AI buzzwords or filler patterns.
-
 ## Development Conventions
 1. **Modular Components**: One file per component/section; keep files focused and under 200 lines where possible.
 2. **Strict TypeScript**: Explicit props interfaces on all components; no `any`.

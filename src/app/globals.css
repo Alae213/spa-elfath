@@ -87,6 +87,7 @@
   --font-display: "thmanyahDisplay", serif;
 
   /* Active Font Sizes */
+  --text-xs: 0.92rem;
   --text-sm: 1rem;          /* Used in navigation/buttons */
   --text-base: 1.25rem;            /* Used in primary buttons */
   --text-heading-sm: 2.25rem;   /* Used in H2 (36px) */
@@ -127,6 +128,9 @@
 }
 
 html {
+  font-family: var(--font-main);
+  background-color: var(--color-black);
+  color: var(--color-white);
   scroll-behavior: smooth;
 }
 
@@ -134,24 +138,23 @@ body {
   background-color: var(--color-black);
   color: var(--color-white);
   font-family: var(--font-main);
-  font-feature-settings: "salt" 1;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-/* Core Utility Classes Used on Page */
 .font-main {
   font-family: var(--font-main);
-  font-feature-settings: "salt" 1;
 }
 
 .font-display {
   font-family: var(--font-display);
-  font-feature-settings: "salt" 1;
 }
 
 .aspect-4-3 {
   aspect-ratio: 4 / 3;
+}
+
+.aspect-16-9 {
+  aspect-ratio: 16 / 9;
 }
 
 .contact-scroll-body {

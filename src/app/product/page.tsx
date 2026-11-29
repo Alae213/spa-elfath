@@ -1,10 +1,12 @@
 "use client";
 
+// Products catalog page (21 products)
 import { Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion, type Variants } from "framer-motion";
 import PillFilter from "@/components/ui/PillFilter";
 import ProductCard from "@/components/product/ProductCard";
+import FadedHero from "@/components/ui/FadedHero";
 import { PRODUCTS } from "@/data/products";
 import { FAMILY_CHIPS, type FilterValue } from "@/data/service_comercial";
 
@@ -55,20 +57,12 @@ function ProductCatalogContent() {
   return (
     <div className="flex w-full flex-1 flex-col">
       {/* Edge-to-edge Faded Hero */}
-      <section className="relative flex h-64 w-full flex-col items-center justify-center overflow-hidden bg-black pt-20 md:h-80">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-white/12"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.15) 40%, rgba(0, 0, 0, 0.85) 82%, #000000 100%)",
-          }}
-        />
-        <div className="relative z-10 flex max-w-4xl flex-col items-center justify-center gap-3 px-4 text-center">
+      <FadedHero videoSrc="" />
+
+      {/* Main Section */}
+      <section className="relative z-10 mx-auto -mt-[250px] flex w-full max-w-6xl flex-col gap-8 overflow-visible px-5 py-8 md:px-8 md:py-12">
+        {/* Title & Subtitle on Right RTL */}
+        <div className="flex flex-col items-start gap-3 text-right">
           <h1 className="font-display text-hero font-bold text-white">
             اكتشف منتجاتنا
           </h1>
@@ -76,10 +70,7 @@ function ProductCatalogContent() {
             صُنع في الجـــزائر
           </p>
         </div>
-      </section>
 
-      {/* Filter Chips */}
-      <section className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 py-8 md:px-8 md:py-12">
         <PillFilter
           options={FAMILY_CHIPS}
           activeValue={activeFilter}
@@ -113,7 +104,7 @@ export default function ProductCatalogPage() {
     <Suspense
       fallback={
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-5 py-16 md:px-8">
-          <div className="h-64 w-full rounded-3xl bg-neutral-900 md:h-80" />
+          <div className="h-[45vh] w-full rounded-3xl bg-neutral-900 md:h-[65vh]" />
         </div>
       }
     >

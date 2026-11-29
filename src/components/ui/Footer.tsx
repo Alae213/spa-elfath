@@ -16,12 +16,12 @@ const FOOTER_LINKS = [
   { label: "عن الفتح", href: "/#about" },
   { label: "قطاعاتنا", href: "/#sectors" },
   { label: "منتجاتنا", href: "/product" },
-  { label: "مشاريعنا", href: "/#projects" },
-  { label: "التوظيف", href: "/#careers" },
-  { label: "المصلحة التجارية", href: "/service-commercial" },
+  { label: "مشاريعنا", href: "/projects" },
+  { label: "التوظيف", href: "/career" },
+  { label: "اتصل بنا", href: "/contact" },
 ];
 
-const SOCIAL_LINKS = [
+export const SOCIAL_LINKS = [
   {
     name: "Facebook",
     href: "https://web.facebook.com/spaelfath/",

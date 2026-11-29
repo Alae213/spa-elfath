@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
+import { motion, useScroll, useTransform, MotionValue, AnimatePresence, type Variants } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   CubeIcon,
@@ -16,45 +16,46 @@ import {
   ContainerTruck01Icon,
 } from "@hugeicons/core-free-icons";
 
+type LogoGroup = "egtph" | "bedding";
+
 interface SectorItem {
   id: string;
   name: string;
   icon: typeof CubeIcon;
   range: [number, number]; // progress window for scroll-tied entrance
+  logoGroup: LogoGroup;
 }
 
-// Staggered scroll progress windows starting from center outwards:
-// Center Logo: 0.10 -> 0.35
-// Inner columns: 0.20 -> 0.50
-// Outer columns: 0.35 -> 0.65
 const COL1_RIGHT_SECTORS: SectorItem[] = [
-  { id: "foam", name: "صناعة الإسفنج", icon: CubeIcon, range: [0.32, 0.58] },
-  { id: "synthetic-wool", name: "حشوات الصوف الصناعي", icon: ThreadIcon, range: [0.38, 0.64] },
-  { id: "training", name: "التكوين والتدريب المهني", icon: Certificate01Icon, range: [0.44, 0.70] },
+  { id: "foam", name: "صناعة الإسفنج", icon: CubeIcon, range: [0.32, 0.58], logoGroup: "bedding" },
+  { id: "synthetic-wool", name: "حشوات الصوف الصناعي", icon: ThreadIcon, range: [0.38, 0.64], logoGroup: "bedding" },
+  { id: "training", name: "التكوين والتدريب المهني", icon: Certificate01Icon, range: [0.44, 0.70], logoGroup: "bedding" },
 ];
 
 const COL2_RIGHT_SECTORS: SectorItem[] = [
-  { id: "mattress", name: "صناعة المراتب", icon: BedDoubleIcon, range: [0.18, 0.44] },
-  { id: "linens", name: "المفروشات والأغطية", icon: Layers01Icon, range: [0.24, 0.50] },
+  { id: "mattress", name: "صناعة المراتب", icon: BedDoubleIcon, range: [0.18, 0.44], logoGroup: "bedding" },
+  { id: "linens", name: "المفروشات والأغطية", icon: Layers01Icon, range: [0.24, 0.50], logoGroup: "bedding" },
 ];
 
 const COL4_LEFT_SECTORS: SectorItem[] = [
-  { id: "plastic-recycling", name: "إعادة تدوير بلاستيك", icon: Recycle01Icon, range: [0.20, 0.46] },
-  { id: "synthetic-fibers", name: "إنتاج الألياف الاصطناعية", icon: ThreadIcon, range: [0.26, 0.52] },
+  { id: "plastic-recycling", name: "إعادة تدوير بلاستيك", icon: Recycle01Icon, range: [0.20, 0.46], logoGroup: "bedding" },
+  { id: "synthetic-fibers", name: "إنتاج الألياف الاصطناعية", icon: ThreadIcon, range: [0.26, 0.52], logoGroup: "bedding" },
 ];
 
 const COL5_LEFT_SECTORS: SectorItem[] = [
-  { id: "public-works", name: "الأشغال العمومية", icon: Road01Icon, range: [0.34, 0.60] },
-  { id: "construction", name: "البناء", icon: ConstructionIcon, range: [0.40, 0.66] },
-  { id: "equipment-rental", name: "كراء العتاد", icon: ContainerTruck01Icon, range: [0.46, 0.72] },
+  { id: "public-works", name: "الأشغال العمومية", icon: Road01Icon, range: [0.34, 0.60], logoGroup: "egtph" },
+  { id: "construction", name: "البناء", icon: ConstructionIcon, range: [0.40, 0.66], logoGroup: "egtph" },
+  { id: "equipment-rental", name: "كراء العتاد", icon: ContainerTruck01Icon, range: [0.46, 0.72], logoGroup: "egtph" },
 ];
 
 function SectorCard({
   item,
   progress,
+  onHoverChange,
 }: {
   item: SectorItem;
   progress: MotionValue<number>;
+  onHoverChange: (group: LogoGroup | null) => void;
 }) {
   const opacity = useTransform(progress, item.range, [0, 1]);
   const y = useTransform(progress, item.range, [30, 0]);
@@ -66,6 +67,8 @@ function SectorCard({
     <motion.div
       style={{ opacity, y, scale, filter }}
       className="group relative flex aspect-square w-full flex-col justify-between overflow-hidden rounded-[2.5rem] bg-neutral-900 p-5 transition-colors duration-300 hover:bg-neutral-800/90 sm:p-6 md:p-7 shadow-md will-change-transform"
+      onMouseEnter={() => onHoverChange(item.logoGroup)}
+      onMouseLeave={() => onHoverChange(null)}
     >
       {/* Icon */}
       <div className="flex text-white/50 transition-colors duration-300 group-hover:text-white">
@@ -82,6 +85,7 @@ function SectorCard({
 
 export default function Sectors() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [hoveredGroup, setHoveredGroup] = useState<LogoGroup | null>(null);
 
   // Track scroll position of the sectors section directly
   const { scrollYProgress } = useScroll({
@@ -96,6 +100,28 @@ export default function Sectors() {
   const logoBlurValue = useTransform(scrollYProgress, [0.08, 0.32], [8, 0]);
   const logoFilter = useTransform(logoBlurValue, (v) => `blur(${v}px)`);
 
+  // Determine which logo/bg to show in center card
+  const isEgtph = hoveredGroup === "egtph";
+  const isBedding = hoveredGroup === "bedding";
+  const centerBg = hoveredGroup ? "bg-white" : "bg-neutral-900";
+
+  // Slide+fade variants for center logo swap (inspired by Stats.tsx cardVariants)
+  const logoSlideVariants: Variants = {
+    initial: { opacity: 0, y: 14, filter: "blur(6px)" },
+    animate: {
+      opacity: 1,
+      y: 0,
+      filter: "blur(0px)",
+      transition: { duration: 0.15, ease: "easeOut" as const },
+    },
+    exit: {
+      opacity: 0,
+      y: -10,
+      filter: "blur(4px)",
+      transition: { duration: 0.1, ease: "easeIn" as const },
+    },
+  };
+
   return (
     <section
       id="sectors"
@@ -107,19 +133,20 @@ export default function Sectors() {
             - Animation strictly driven by user scroll position
             - Center logo reveals first, then radiates outward card-by-card in real-time as you scroll down
             - Reverses naturally when scrolling up
+            - Center logo changes based on hovered card group
         */}
         <div className="relative flex w-full flex-col items-center justify-center gap-4 sm:gap-5 md:flex-row md:items-center md:gap-4 lg:gap-5">
           {/* Column 1 (Right): 3 Cards (Outer) */}
           <div className="flex w-full flex-row items-center justify-center gap-3 sm:gap-4 md:w-1/5 md:flex-col">
             {COL1_RIGHT_SECTORS.map((sector) => (
-              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} />
+              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} onHoverChange={setHoveredGroup} />
             ))}
           </div>
 
           {/* Column 2 (Inner Right): 2 Cards (Inner) */}
           <div className="flex w-full flex-row items-center justify-center gap-3 sm:gap-4 md:w-1/5 md:flex-col">
             {COL2_RIGHT_SECTORS.map((sector) => (
-              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} />
+              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} onHoverChange={setHoveredGroup} />
             ))}
           </div>
 
@@ -132,29 +159,83 @@ export default function Sectors() {
                 scale: logoScale,
                 filter: logoFilter,
               }}
-              className="flex aspect-square w-full max-w-[200px] flex-col items-center justify-center rounded-[2.5rem] bg-neutral-900 p-6 md:max-w-none shadow-xl will-change-transform"
+              className={`flex aspect-square w-full max-w-[200px] flex-col items-center justify-center rounded-[2.5rem] p-6 shadow-xl will-change-transform transition-colors duration-150 md:max-w-none ${centerBg}`}
             >
-              <Image
-                src="/logo-vertical.svg"
-                alt="الفتح EL FATH"
-                width={113}
-                height={167}
-                className="h-24 w-auto brightness-0 invert sm:h-28 md:h-32"
-              />
+              <AnimatePresence mode="wait">
+                {/* Default: BW logo on dark */}
+                {!hoveredGroup && (
+                  <motion.div
+                    key="bw"
+                    variants={logoSlideVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    className="flex items-center justify-center"
+                  >
+                    <Image
+                      src="/Sector-logos/Sector-BW.svg"
+                      alt="الفتح - شعار"
+                      width={312}
+                      height={312}
+                      className="h-48 w-auto sm:h-56 md:h-64"
+                    />
+                  </motion.div>
+                )}
+
+                {/* EGTPH hover: colored logo on white */}
+                {isEgtph && (
+                  <motion.div
+                    key="egtph"
+                    variants={logoSlideVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    className="flex items-center justify-center"
+                  >
+                    <Image
+                      src="/Sector-logos/Sector-EGTPH.svg"
+                      alt="الفتح - الأشغال العمومية"
+                      width={312}
+                      height={312}
+                      className="h-48 w-auto sm:h-56 md:h-64"
+                    />
+                  </motion.div>
+                )}
+
+                {/* Bedding hover: colored logo on white */}
+                {isBedding && (
+                  <motion.div
+                    key="bedding"
+                    variants={logoSlideVariants}
+                    initial="initial"
+                    animate="animate"
+                    exit="exit"
+                    className="flex items-center justify-center"
+                  >
+                    <Image
+                      src="/Sector-logos/Sector-Bedding.svg"
+                      alt="الفتح - المفروشات"
+                      width={312}
+                      height={312}
+                      className="h-48 w-auto sm:h-56 md:h-64"
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </motion.div>
           </div>
 
           {/* Column 4 (Inner Left): 2 Cards (Inner) */}
           <div className="flex w-full flex-row items-center justify-center gap-3 sm:gap-4 md:w-1/5 md:flex-col">
             {COL4_LEFT_SECTORS.map((sector) => (
-              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} />
+              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} onHoverChange={setHoveredGroup} />
             ))}
           </div>
 
           {/* Column 5 (Left): 3 Cards (Outer) */}
           <div className="flex w-full flex-row items-center justify-center gap-3 sm:gap-4 md:w-1/5 md:flex-col">
             {COL5_LEFT_SECTORS.map((sector) => (
-              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} />
+              <SectorCard key={sector.id} item={sector} progress={scrollYProgress} onHoverChange={setHoveredGroup} />
             ))}
           </div>
         </div>
