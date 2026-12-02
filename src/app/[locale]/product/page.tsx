@@ -68,7 +68,7 @@ function ProductCatalogContent() {
           : ["/about/bedding.mp4", "/hero/linens.mp4"];
 
   return (
-    <div className="flex w-full flex-1 flex-col">
+    <div className="flex w-full flex-1 flex-col overflow-x-hidden">
       <FadedHero videoSources={heroVideoSources} />
 
       <section className="relative z-10 mx-auto -mt-[250px] flex w-full max-w-6xl flex-col gap-8 overflow-visible px-5 py-8 md:px-8 md:py-12">

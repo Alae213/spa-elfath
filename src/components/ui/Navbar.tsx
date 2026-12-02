@@ -72,8 +72,10 @@ export default function Navbar() {
               />
             </Link>
 
-            <span aria-hidden="true" className="h-5 w-px bg-white/20" />
-            <LanguageSwitcher iconOnly placement="bottom" />
+            <div className="hidden items-center gap-4 md:flex">
+              <span aria-hidden="true" className="h-5 w-px bg-white/20" />
+              <LanguageSwitcher iconOnly placement="bottom" />
+            </div>
           </div>
 
           <div className="flex flex-row items-center gap-6 lg:gap-8">
