@@ -1,15 +1,20 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowLeft02Icon,
+  ArrowRight02Icon,
   Road01Icon,
   ConstructionIcon,
   ContainerTruck01Icon,
+  Call02Icon,
 } from "@hugeicons/core-free-icons";
 import Button from "@/components/ui/Button";
+import Modal from "@/components/ui/Modal";
+import { COMMERCIAL_UNITS } from "@/data/service_comercial";
+import { useLocale } from "@/i18n/LocaleContext";
 
 interface EgtphCardData {
   title: string;
@@ -17,6 +22,7 @@ interface EgtphCardData {
   buttonText: string;
   buttonHref: string;
   icon: typeof Road01Icon;
+  videoSrc: string;
 }
 
 const EGTPH_CARDS: readonly EgtphCardData[] = [
@@ -27,6 +33,7 @@ const EGTPH_CARDS: readonly EgtphCardData[] = [
     buttonText: "استكشف مشاريعنا",
     buttonHref: "#egtph-projects",
     icon: Road01Icon,
+    videoSrc: "/hero/public-works.mp4",
   },
   {
     title: "البناء الصناعي\nوالعمراني المتكامل",
@@ -35,6 +42,7 @@ const EGTPH_CARDS: readonly EgtphCardData[] = [
     buttonText: "تواصل مع المصلحة",
     buttonHref: "/contact",
     icon: ConstructionIcon,
+    videoSrc: "/hero/civil-works.mp4",
   },
   {
     title: "كراء العتاد\nوالآليات الثقيلة",
@@ -43,6 +51,7 @@ const EGTPH_CARDS: readonly EgtphCardData[] = [
     buttonText: "اطلب كراء العتاد",
     buttonHref: "/contact",
     icon: ContainerTruck01Icon,
+    videoSrc: "/about/construction-fleet.mp4",
   },
 ];
 
@@ -53,6 +62,7 @@ interface EgtphCardItemProps {
   range: [number, number];
   targetScale: number;
   progress: MotionValue<number>;
+  onOpenContactModal?: () => void;
 }
 
 function EgtphCardItem({
@@ -62,6 +72,7 @@ function EgtphCardItem({
   range,
   targetScale,
   progress,
+  onOpenContactModal,
 }: EgtphCardItemProps) {
   const scale = useTransform(progress, range, [1, targetScale]);
   const isLast = index === total - 1;
@@ -103,18 +114,30 @@ function EgtphCardItem({
           </p>
 
           <Button
-            href={card.buttonHref}
+            href={onOpenContactModal ? undefined : card.buttonHref}
+            onClick={onOpenContactModal}
             size="lg"
             variant="primary"
             className="gap-2 !bg-amber-600 !text-white hover:!bg-amber-500"
           >
             <span>{card.buttonText}</span>
-            <HugeiconsIcon icon={ArrowLeft02Icon} size={16} strokeWidth={2} />
+            <HugeiconsIcon icon={ArrowLeft02Icon} size={16} strokeWidth={2} className="ltr:hidden" />
+            <HugeiconsIcon icon={ArrowRight02Icon} size={16} strokeWidth={2} className="rtl:hidden" />
           </Button>
         </div>
 
-        {/* Media Placeholder */}
-        <div className="order-last h-64 w-full flex-1 rounded-2xl bg-neutral-800 sm:h-72 md:order-none md:h-96 md:w-auto" />
+        {/* Media */}
+        <div className="order-last h-64 w-full flex-1 overflow-hidden rounded-2xl bg-neutral-800 sm:h-72 md:order-none md:h-96 md:w-auto">
+          <video
+            src={card.videoSrc}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="h-full w-full object-cover"
+          />
+        </div>
       </motion.div>
     </div>
   );
@@ -122,6 +145,19 @@ function EgtphCardItem({
 
 export default function EgtphSectorCards() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+  const { dict, lp } = useLocale();
+  const egtphUnit = COMMERCIAL_UNITS.find((u) => u.id === "public-works");
+  const icons = [Road01Icon, ConstructionIcon, ContainerTruck01Icon];
+  const videos = ["/hero/public-works.mp4", "/hero/civil-works.mp4", "/about/construction-fleet.mp4"];
+  const cards: EgtphCardData[] = dict.pages.egtph.cards.map((c, i) => ({
+    title: c.title,
+    description: c.description,
+    buttonText: c.buttonText,
+    buttonHref: lp(c.buttonHref),
+    icon: icons[i] ?? Road01Icon,
+    videoSrc: videos[i] ?? "/hero/public-works.mp4",
+  }));
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -132,8 +168,8 @@ export default function EgtphSectorCards() {
     <section id="egtph-sectors" className="relative w-full px-5 pt-8 pb-12 md:pt-12 md:pb-16">
       <div className="mx-auto flex max-w-6xl flex-col items-center gap-12 md:gap-16">
         <div ref={containerRef} className="relative flex w-full flex-col gap-16 md:gap-20 pb-4">
-          {EGTPH_CARDS.map((card, idx) => {
-            const targetScale = 1 - (EGTPH_CARDS.length - 1 - idx) * 0.04;
+          {cards.map((card, idx) => {
+            const targetScale = 1 - (cards.length - 1 - idx) * 0.04;
             const startRange = idx * 0.33;
             const endRange = 1;
 
@@ -142,15 +178,39 @@ export default function EgtphSectorCards() {
                 key={card.title}
                 card={card}
                 index={idx}
-                total={EGTPH_CARDS.length}
+                total={cards.length}
                 progress={scrollYProgress}
                 range={[startRange, endRange]}
                 targetScale={targetScale}
+                onOpenContactModal={idx === 1 || idx === 2 ? () => setIsContactModalOpen(true) : undefined}
               />
             );
           })}
         </div>
       </div>
+
+      <Modal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
+        title={egtphUnit?.unitName ?? "الأشغال العمومية (EGTPH)"}
+        maxWidthClassName="max-w-md"
+      >
+        <div className="flex flex-col gap-3">
+          {egtphUnit?.entries.map((entry) => (
+            <a
+              key={entry.phone}
+              href={`tel:${entry.phone}`}
+              className="flex flex-row items-center justify-between rounded-2xl bg-neutral-800 px-5 py-4 text-white transition-colors hover:bg-neutral-700"
+            >
+              <span className="text-sm font-medium text-white/80">{entry.department}</span>
+              <span dir="ltr" className="flex flex-row items-center gap-2 font-mono text-base font-bold text-amber-500">
+                <HugeiconsIcon icon={Call02Icon} size={16} strokeWidth={2} />
+                {entry.phone}
+              </span>
+            </a>
+          ))}
+        </div>
+      </Modal>
     </section>
   );
 }

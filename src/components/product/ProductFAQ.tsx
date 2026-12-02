@@ -1,16 +1,20 @@
+"use client";
+
 import BidiText from "@/components/ui/BidiText";
+import { useLocale } from "@/i18n/LocaleContext";
 
 interface ProductFAQProps {
   items: { q: string; a: string }[];
 }
 
 export default function ProductFAQ({ items }: ProductFAQProps) {
+  const { dict } = useLocale();
   if (items.length === 0) return null;
 
   return (
-    <div className="flex flex-col gap-6 text-right">
+    <div className="flex flex-col gap-6 text-start">
       <h3 className="font-display text-lg font-bold text-white">
-        <BidiText text="الأسئلة الشائعة حول المنتج" />
+        <BidiText text={dict.pages.product.faqTitle} />
       </h3>
 
       <div className="flex flex-col gap-5">

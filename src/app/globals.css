@@ -129,6 +129,7 @@
 
 html {
   font-family: var(--font-main);
+  font-feature-settings: "salt" 1;
   background-color: var(--color-black);
   color: var(--color-white);
   scroll-behavior: smooth;
@@ -138,6 +139,7 @@ body {
   background-color: var(--color-black);
   color: var(--color-white);
   font-family: var(--font-main);
+  font-feature-settings: "salt" 1;
   overflow-x: hidden;
 }
 

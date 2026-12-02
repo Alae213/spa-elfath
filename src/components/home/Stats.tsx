@@ -9,48 +9,24 @@ import {
   UserGroup02Icon,
   Briefcase02Icon,
 } from "@hugeicons/core-free-icons";
+import { useMotionCapability } from "@/components/ui/MotionProvider";
+import { useLocale } from "@/i18n/LocaleContext";
 
-interface StatItem {
-  number: string;
-  label: string;
-  icon: typeof Calendar03Icon;
-}
-
-const STATS: StatItem[] = [
-  {
-    number: "1984",
-    label: "سنة التأسيس",
-    icon: Calendar03Icon,
-  },
-  {
-    number: "2 مليار دج",
-    label: "رأس مال الشركة",
-    icon: Coins01Icon,
-  },
-  {
-    number: "+30",
-    label: "دولة نتعامل معها",
-    icon: Globe02Icon,
-  },
-  {
-    number: "+3000",
-    label: "موظف متخصص",
-    icon: Briefcase02Icon,
-  },
-  {
-    number: "+1200",
-    label: "عميل",
-    icon: UserGroup02Icon,
-  },
+const STAT_ICONS = [
+  Calendar03Icon,
+  Coins01Icon,
+  Globe02Icon,
+  Briefcase02Icon,
+  UserGroup02Icon,
 ];
 
-const containerVariants = {
+const containerVariants: Variants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.1,
+      staggerChildren: 0.06,
+      delayChildren: 0.05,
     },
   },
 };
@@ -58,21 +34,23 @@ const containerVariants = {
 const cardVariants: Variants = {
   hidden: {
     opacity: 0,
-    y: 18,
-    filter: "blur(8px)",
+    y: 16,
   },
   visible: {
     opacity: 1,
     y: 0,
-    filter: "blur(0px)",
     transition: {
-      duration: 0.45,
+      duration: 0.35,
       ease: "easeOut",
     },
   },
 };
 
 export default function Stats() {
+  const { dict } = useLocale();
+  const { canAnimate } = useMotionCapability();
+  const stats = dict.home.stats.items;
+
   return (
     <section className="relative w-full px-5 py-12 md:py-16">
       <div className="mx-auto flex max-w-6xl flex-col items-center">
@@ -80,12 +58,13 @@ export default function Stats() {
         <motion.div
           className="flex w-full flex-wrap items-stretch justify-center gap-3 sm:gap-4"
           variants={containerVariants}
-          initial="hidden"
+          initial={canAnimate ? "hidden" : false}
           whileInView="visible"
           viewport={{ once: true, margin: "-60px" }}
         >
-          {STATS.map((stat, idx) => {
+          {stats.map((stat, idx) => {
             const isFeatured = stat.number === "+3000";
+            const Icon = STAT_ICONS[idx] ?? Calendar03Icon;
             return (
               <motion.div
                 key={idx}
@@ -99,9 +78,9 @@ export default function Stats() {
                 {/* Subtle watermark / floating icon in top corner */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute left-3 top-3 text-white/10 transition-all duration-300 group-hover:scale-110 group-hover:text-white/20 md:left-4 md:top-4"
+                  className="pointer-events-none absolute end-3 top-3 text-white/10 transition-all duration-300 group-hover:scale-110 group-hover:text-white/20 md:end-4 md:top-4"
                 >
-                  <HugeiconsIcon icon={stat.icon} size={40} strokeWidth={1.5} />
+                  <HugeiconsIcon icon={Icon} size={40} strokeWidth={1.5} />
                 </div>
 
                 {/* Stat Content */}
@@ -121,4 +100,3 @@ export default function Stats() {
     </section>
   );
 }
-

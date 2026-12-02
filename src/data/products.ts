@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+import { PRODUCT_TRANSLATIONS } from "./products_i18n";
 import { BADGE_ORDER, type BadgeId, type ContactGroupId } from "./service_comercial";
 
 export type Family = "foam" | "final" | "ouate";
@@ -951,4 +953,22 @@ export function getSimilarProducts(current: Product, count = 4): Product[] {
     (p) => p.slug !== current.slug && p.family !== current.family
   );
   return [...sameFamily, ...others].slice(0, count);
+}
+
+export function getLocalizedProduct(product: Product, locale: Locale): Product {
+  if (locale === "ar") return product;
+  const tr = PRODUCT_TRANSLATIONS[product.slug]?.[locale];
+  if (!tr) return product;
+  return {
+    ...product,
+    titleAr: tr.title,
+    description: tr.description,
+    variants: tr.variants,
+    faq: tr.faq,
+  };
+}
+
+export function getLocalizedProducts(locale: Locale): Product[] {
+  if (locale === "ar") return PRODUCTS;
+  return PRODUCTS.map((p) => getLocalizedProduct(p, locale));
 }

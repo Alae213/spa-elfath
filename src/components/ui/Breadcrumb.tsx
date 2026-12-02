@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowLeft01Icon } from "@hugeicons/core-free-icons";
+import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import BidiText from "@/components/ui/BidiText";
+import { useLocale } from "@/i18n/LocaleContext";
 
 export interface BreadcrumbItem {
   label: string;
@@ -13,10 +16,11 @@ interface BreadcrumbProps {
 }
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
+  const { dir, dict } = useLocale();
   if (!items || items.length === 0) return null;
 
   return (
-    <nav aria-label="مسار التنقل" className="flex items-center">
+    <nav aria-label={dict.nav.breadcrumbAria} className="flex items-center">
       <ol className="flex flex-wrap items-center gap-2 text-sm text-white/60">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;
@@ -38,7 +42,11 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
 
               {!isLast && (
                 <span aria-hidden="true" className="flex items-center text-white/40">
-                  <HugeiconsIcon icon={ArrowLeft01Icon} size={14} strokeWidth={2} />
+                  <HugeiconsIcon
+                    icon={dir === "rtl" ? ArrowLeft01Icon : ArrowRight01Icon}
+                    size={14}
+                    strokeWidth={2}
+                  />
                 </span>
               )}
             </li>

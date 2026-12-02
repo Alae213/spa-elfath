@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   Location01Icon,
@@ -11,6 +11,7 @@ import {
   BedDoubleIcon,
   ThreadIcon,
 } from "@hugeicons/core-free-icons";
+import { useLocale } from "@/i18n/LocaleContext";
 
 export interface FacilityLocation {
   id: string;
@@ -141,7 +142,37 @@ const LOCATIONS: FacilityLocation[] = [
 ];
 
 export default function Locations() {
-  const [activeUnit, setActiveUnit] = useState<FacilityLocation>(LOCATIONS[0]);
+  const { dict } = useLocale();
+  const locDict = dict.home.locations;
+  const localizedLocations = LOCATIONS.map((unit) => {
+    const tr = locDict.items.find((i) => i.id === unit.id);
+    return tr ? { ...unit, ...tr } : unit;
+  });
+
+  const [activeId, setActiveId] = useState<string>(LOCATIONS[0].id);
+  const [shouldLoadMap, setShouldLoadMap] = useState(false);
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const node = mapContainerRef.current;
+    if (!node) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldLoadMap(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px" }
+    );
+    observer.observe(node);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const activeUnit =
+    localizedLocations.find((u) => u.id === activeId) ?? localizedLocations[0];
 
   const ActiveIcon = FACILITY_ICONS[activeUnit.facilityType];
 
@@ -151,16 +182,16 @@ export default function Locations() {
         {/* Section Header */}
         <div className="flex flex-col items-start gap-2">
           <h2 className="font-display styled-font text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-            مواقعنا
+            {locDict.sectionTitle}
           </h2>
         </div>
 
         {/* Main Flex Layout: Map Embed & Facility Selector */}
         <div className="flex w-full flex-col-reverse items-stretch gap-6 md:flex-row md:items-start md:gap-8 lg:gap-10">
-          {/* Facility List Selector (Right side in RTL) */}
+          {/* Facility List Selector */}
           <div className="flex w-full flex-col gap-2.5 md:w-80 md:shrink-0 lg:w-88">
             <div className="contact-scroll-body flex max-h-[620px] w-full flex-col gap-2 overflow-y-auto">
-              {LOCATIONS.map((unit) => {
+              {localizedLocations.map((unit) => {
                 const isActive = unit.id === activeUnit.id;
                 const IconComponent = FACILITY_ICONS[unit.facilityType];
 
@@ -168,8 +199,8 @@ export default function Locations() {
                   <button
                     key={unit.id}
                     type="button"
-                    onClick={() => setActiveUnit(unit)}
-                    className={`flex w-full items-center gap-3.5 rounded-2xl p-3.5 text-right transition-all duration-200 cursor-pointer ${
+                    onClick={() => setActiveId(unit.id)}
+                    className={`flex w-full items-center gap-3.5 rounded-2xl p-3.5 text-start transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "bg-neutral-800 text-white shadow-md"
                         : "bg-neutral-900 text-white/70 hover:bg-neutral-800/60 hover:text-white"
@@ -198,15 +229,19 @@ export default function Locations() {
 
           {/* Interactive Map & Details Container */}
           <div className="flex min-h-[500px] w-full flex-1 flex-col overflow-hidden rounded-3xl bg-neutral-900 shadow-xl md:min-h-[620px]">
-            {/* Embedded Google Map */}
-            <div className="relative flex flex-1 overflow-hidden">
-              <iframe
-                title={`خريطة ${activeUnit.name}`}
-                src={`https://maps.google.com/maps?q=${activeUnit.lat},${activeUnit.lng}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
-                className="h-full w-full min-h-[380px] flex-1 border-0 brightness-90 contrast-125 md:min-h-[500px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+            {/* Embedded Google Map (Deferred until near viewport) */}
+            <div ref={mapContainerRef} className="relative flex flex-1 overflow-hidden">
+              {shouldLoadMap ? (
+                <iframe
+                  title={`${locDict.mapTitlePrefix} ${activeUnit.name}`}
+                  src={`https://maps.google.com/maps?q=${activeUnit.lat},${activeUnit.lng}&t=&z=16&ie=UTF8&iwloc=&output=embed`}
+                  className="h-full w-full min-h-[380px] flex-1 border-0 brightness-90 contrast-125 md:min-h-[500px]"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              ) : (
+                <div className="flex h-full min-h-[380px] w-full flex-1 items-center justify-center bg-neutral-900 md:min-h-[500px]" />
+              )}
             </div>
 
             {/* Bottom Bar: Active Location Info */}
@@ -235,7 +270,7 @@ export default function Locations() {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-medium text-black transition-colors hover:bg-white/90 sm:text-sm"
                   >
-                    <span>خرائط Google</span>
+                    <span>{locDict.googleMapsBtn}</span>
                     <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={2} />
                   </a>
                 </div>

@@ -5,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Call02Icon } from "@hugeicons/core-free-icons";
 import ContactInquiryModal from "@/components/product/ContactInquiryModal";
 import type { ContactGroupId } from "@/data/service_comercial";
+import { useLocale } from "@/i18n/LocaleContext";
 
 interface ProductInquiryButtonProps {
   productTitle: string;
@@ -20,6 +21,7 @@ export default function ProductInquiryButton({
   fullWidth = false,
 }: ProductInquiryButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const { dict } = useLocale();
 
   return (
     <>
@@ -31,7 +33,7 @@ export default function ProductInquiryButton({
         }`}
       >
         <HugeiconsIcon icon={Call02Icon} size={20} strokeWidth={2} />
-        <span>طلب و استفسار</span>
+        <span>{dict.pages.product.inquiryButton}</span>
       </button>
 
       <ContactInquiryModal

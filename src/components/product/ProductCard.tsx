@@ -8,6 +8,7 @@ import Button from "@/components/ui/Button";
 import BidiText from "@/components/ui/BidiText";
 import { getProductImages } from "@/data/service_comercial";
 import type { Product } from "@/data/products";
+import { useLocale } from "@/i18n/LocaleContext";
 
 interface ProductCardProps {
   product: Product;
@@ -15,8 +16,9 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const [imgError, setImgError] = useState(false);
+  const { dict, lp } = useLocale();
   const thumbnail = getProductImages(product.slug)[0];
-  const href = `/product/${product.slug}`;
+  const href = lp(`/product/${product.slug}`);
 
   return (
     <article className="flex h-full flex-col justify-between gap-4 rounded-3xl bg-white/7 p-4 transition-colors duration-200 hover:bg-white/12">
@@ -46,7 +48,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       <Button href={href} variant="secondary" size="md" className="w-fit self-end">
-        عرض المنتج
+        {dict.pages.product.viewProduct}
       </Button>
     </article>
   );

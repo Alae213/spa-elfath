@@ -1,3 +1,5 @@
+import type { Locale } from "@/i18n/config";
+
 export const SITE = {
   companyName: "الفتح (SPA El Fath)",
   country: "الجزائر",
@@ -244,4 +246,76 @@ export function formatPhoneGrouped(phone: string): string {
 export function buildWhatsAppUrl(phone: string, text: string): string {
   const normalized = phone.replace(/\D/g, "").replace(/^0/, "");
   return `https://wa.me/213${normalized}?text=${encodeURIComponent(text)}`;
+}
+
+const UNIT_NAME_I18N: Record<string, Record<Locale, string>> = {
+  "larbaa-blida": { ar: "الأربعاء | بليدة", fr: "Larbaa | Blida", en: "Larbaa | Blida", cn: "拉尔巴 | 卜利达" },
+  "barika-unit-5": { ar: "بريكة | الوحدة 5", fr: "Barika | Unité 5", en: "Barika | Unit 5", cn: "巴里卡 | 第五工厂" },
+  "barika-unit-1": { ar: "بريكة | الوحدة 1", fr: "Barika | Unité 1", en: "Barika | Unit 1", cn: "巴里卡 | 第一工厂" },
+  "barika-fiber": { ar: "بريكة | وحدة الألياف", fr: "Barika | Unité Fibres", en: "Barika | Fibers Unit", cn: "巴里卡 | 纤维基地" },
+  "barika-unit-2": { ar: "بريكة | الوحدة 2", fr: "Barika | Unité 2", en: "Barika | Unit 2", cn: "巴里卡 | 第二工厂" },
+  "barika-unit-3": { ar: "بريكة | الوحدة 3", fr: "Barika | Unité 3", en: "Barika | Unit 3", cn: "巴里卡 | 第三工厂" },
+  oran: { ar: "وهران (Oran)", fr: "Oran", en: "Oran", cn: "奥兰" },
+  "public-works": { ar: "الأشغال العمومية", fr: "Travaux Publics (EGTPH)", en: "Public Works (EGTPH)", cn: "公共工程 (EGTPH)" },
+  "birkhadem-hq": { ar: "الإدارة العامة | بئر خادم", fr: "Direction Générale | Birkhadem", en: "Headquarters | Birkhadem", cn: "集团总部 | 比尔哈德姆" },
+  "training-service": { ar: "مصلحة التكوين والتمهين", fr: "Service Formation & Apprentissage", en: "Vocational Training Service", cn: "职业培训中心" },
+};
+
+const DEPT_I18N: Record<string, Record<Locale, string>> = {
+  "المصلحة التجارية | المسؤول التجاري": { ar: "المصلحة التجارية | المسؤول التجاري", fr: "Service Commercial | Responsable Commercial", en: "Commercial Service | Commercial Manager", cn: "商务部 | 商务经理" },
+  "المصلحة التجارية | الصوف الصناعي": { ar: "المصلحة التجارية | الصوف الصناعي", fr: "Service Commercial | Ouate Synthétique", en: "Commercial Service | Synthetic Wadding", cn: "商务部 | 合成絮棉" },
+  "المصلحة التجارية | الإسفنج": { ar: "المصلحة التجارية | الإسفنج", fr: "Service Commercial | Mousse", en: "Commercial Service | Foam", cn: "商务部 | 海绵" },
+  "المصلحة التجارية | المراتب": { ar: "المصلحة التجارية | المراتب", fr: "Service Commercial | Matelas", en: "Commercial Service | Mattresses", cn: "商务部 | 床垫" },
+  "المصلحة التجارية": { ar: "المصلحة التجارية", fr: "Service Commercial", en: "Commercial Service", cn: "商务部" },
+  "المصلحة التجارية (الألياف)": { ar: "المصلحة التجارية (الألياف)", fr: "Service Commercial (Fibres)", en: "Commercial Service (Fibers)", cn: "商务部（纤维）" },
+  "المصلحة التجارية | الإسفنج والمراتب": { ar: "المصلحة التجارية | الإسفنج والمراتب", fr: "Service Commercial | Mousse & Matelas", en: "Commercial Service | Foam & Mattresses", cn: "商务部 | 海绵与床垫" },
+  "فرع المقاولة": { ar: "فرع المقاولة", fr: "Branche Entreprise", en: "Contracting Division", cn: "工程承包部" },
+  "فرع الكراء": { ar: "فرع الكراء", fr: "Branche Location", en: "Equipment Rental Division", cn: "设备租赁部" },
+  "استقبال وتوجيه": { ar: "استقبال وتوجيه", fr: "Accueil & Orientation", en: "Reception & Guidance", cn: "接待与咨询" },
+};
+
+export function getLocalizedCommercialUnits(locale: Locale): CommercialUnit[] {
+  return COMMERCIAL_UNITS.map((unit) => ({
+    id: unit.id,
+    unitName: UNIT_NAME_I18N[unit.id]?.[locale] ?? unit.unitName,
+    entries: unit.entries.map((entry) => ({
+      department: DEPT_I18N[entry.department]?.[locale] ?? entry.department,
+      phone: entry.phone,
+    })),
+  }));
+}
+
+const BRANCH_NAME_I18N: Record<string, Record<Locale, string>> = {
+  "بريكة (Barika)": { ar: "بريكة (Barika)", fr: "Barika", en: "Barika", cn: "巴里卡 (Barika)" },
+  "الأربعاء (Larbaa)": { ar: "الأربعاء (Larbaa)", fr: "Larbaa (Blida)", en: "Larbaa (Blida)", cn: "拉尔巴 (Larbaa)" },
+  "وهران (Oran)": { ar: "وهران (Oran)", fr: "Oran", en: "Oran", cn: "奥兰 (Oran)" },
+};
+
+export function getLocalizedContactGroup(
+  groupId: ContactGroupId,
+  locale: Locale
+): ContactGroup {
+  const group = CONTACT_GROUPS[groupId] || CONTACT_GROUPS.mousse;
+  return {
+    title: group.title,
+    branches: group.branches.map((b) => ({
+      name: BRANCH_NAME_I18N[b.name]?.[locale] ?? b.name,
+      phones: b.phones,
+    })),
+  };
+}
+
+const FAMILY_CHIPS_I18N: Record<FilterValue, Record<Locale, string>> = {
+  all: { ar: "الكل", fr: "Tous", en: "All", cn: "全部" },
+  final: { ar: "منتجات نهائية (Produits finis)", fr: "Produits finis", en: "Finished Products", cn: "成品系列" },
+  "semi-fini": { ar: "المنتجات الوسيطة (Semi-finis)", fr: "Produits semi-finis", en: "Semi-Finished Products", cn: "半成品系列" },
+  foam: { ar: "الإسفنج", fr: "Mousse", en: "Foam", cn: "海绵系列" },
+  ouate: { ar: "صوف الصناعي", fr: "Ouate & Fibres", en: "Wadding & Fibers", cn: "絮棉与纤维" },
+};
+
+export function getLocalizedFamilyChips(locale: Locale): FilterChipOption[] {
+  return FAMILY_CHIPS.map((chip) => ({
+    value: chip.value,
+    label: FAMILY_CHIPS_I18N[chip.value]?.[locale] ?? chip.label,
+  }));
 }

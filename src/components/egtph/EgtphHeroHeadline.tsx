@@ -2,26 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, type Variants } from "framer-motion";
-
-interface EgtphSlide {
-  prefix: string;
-  suffix: string;
-}
-
-const EGTPH_SLIDES: readonly EgtphSlide[] = [
-  {
-    prefix: "شركة مقاولات في",
-    suffix: "الأشغال العمومية",
-  },
-  {
-    prefix: "شركة مقاولات في",
-    suffix: "البناء",
-  },
-  {
-    prefix: "خدمة احترافية في",
-    suffix: "كراء العتاد",
-  },
-];
+import { useLocale } from "@/i18n/LocaleContext";
 
 const SLIDE_INTERVAL_MS = 3200;
 const USER_CLICK_INTERVAL_MS = 10000;
@@ -71,28 +52,31 @@ const wordVariants: Variants = {
 export default function EgtphHeroHeadline() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [slideDuration, setSlideDuration] = useState(SLIDE_INTERVAL_MS);
+  const { dict } = useLocale();
+  const e = dict.pages.egtph;
+  const slides = e.slides;
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % EGTPH_SLIDES.length);
+      setActiveIndex((prev) => (prev + 1) % slides.length);
       setSlideDuration(SLIDE_INTERVAL_MS);
     }, slideDuration);
 
     return () => clearInterval(timer);
-  }, [activeIndex, slideDuration]);
+  }, [activeIndex, slideDuration, slides.length]);
 
   const handleDotClick = (index: number) => {
     setActiveIndex(index);
     setSlideDuration(USER_CLICK_INTERVAL_MS);
   };
 
-  const currentSlide = EGTPH_SLIDES[activeIndex];
+  const currentSlide = slides[activeIndex] ?? slides[0];
 
   return (
     <section className="relative z-10 mx-auto -mt-[250px] flex w-full max-w-6xl flex-col gap-6 overflow-visible px-5 py-8 md:px-8 md:py-12">
-      <div className="flex flex-col items-start gap-4 text-right">
+      <div className="flex flex-col items-start gap-4 text-start">
         <h1 className="font-display flex flex-col items-start text-[1.75rem] font-bold leading-[1.3] text-white sm:text-[2.25rem] md:text-[3rem] lg:text-[3.75rem]">
-          {/* Line 1: Static "أقوى" + Category Prefix */}
+          {/* Line 1 */}
           <motion.span
             layout="position"
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
@@ -103,7 +87,7 @@ export default function EgtphHeroHeadline() {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="shrink-0 text-white"
             >
-              أقوى
+              {e.leadingWord}
             </motion.span>
 
             <span className="relative inline-flex items-center justify-start">
@@ -166,22 +150,22 @@ export default function EgtphHeroHeadline() {
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="shrink-0 text-white"
             >
-              في الجزائر
+              {e.trailingWord}
             </motion.span>
           </motion.span>
         </h1>
 
         <p className="max-w-2xl text-base font-medium text-white/80 md:text-xl">
-          فرع الفتح للأشغال العمومية والري والبناء (EGTPH) — شريك استراتيجي في إنجاز البنية التحتية الوطنية وتأجير العتاد الثقيل
+          {e.subtitle}
         </p>
 
         {/* Sector Slide Pagination Indicators */}
         <div
           role="tablist"
-          aria-label="قطاعات الأشغال العمومية والبناء"
+          aria-label={e.dotsAria}
           className="flex flex-row items-center justify-start gap-1.5 pt-2"
         >
-          {EGTPH_SLIDES.map((slide, index) => {
+          {slides.map((slide, index) => {
             const isSelected = index === activeIndex;
             return (
               <button

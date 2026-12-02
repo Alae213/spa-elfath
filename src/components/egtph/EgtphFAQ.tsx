@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Add01Icon, MinusSignIcon } from "@hugeicons/core-free-icons";
+import { useLocale } from "@/i18n/LocaleContext";
 
 interface EgtphFAQItem {
   id: string;
@@ -39,7 +40,9 @@ const EGTPH_FAQ_ITEMS: readonly EgtphFAQItem[] = [
 ];
 
 export default function EgtphFAQ() {
-  const [openId, setOpenId] = useState<string | null>(EGTPH_FAQ_ITEMS[0].id);
+  const { dict } = useLocale();
+  const e = dict.pages.egtph;
+  const [openId, setOpenId] = useState<string | null>(e.faqItems[0]?.id ?? null);
 
   const toggleItem = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -51,16 +54,16 @@ export default function EgtphFAQ() {
         {/* Section Header */}
         <div className="flex flex-col items-center gap-3 text-center">
           <h2 className="font-display styled-font text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl">
-            الأسئلة الشائعة حول EGTPH
+            {e.faqTitle}
           </h2>
           <p className="max-w-xl text-sm text-white/70 sm:text-base">
-            إجابات مباشرة حول مشاريع الأشغال العمومية، البناء، وخدمات كراء العتاد الثقيل
+            {e.faqSubtitle}
           </p>
         </div>
 
         {/* Single Expanding Accordion Stack (Pure flex-col, zero borders) */}
         <div className="flex w-full flex-col gap-4">
-          {EGTPH_FAQ_ITEMS.map((item) => {
+          {e.faqItems.map((item) => {
             const isOpen = openId === item.id;
             return (
               <div
@@ -71,7 +74,7 @@ export default function EgtphFAQ() {
                   type="button"
                   onClick={() => toggleItem(item.id)}
                   aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 p-6 text-right transition-colors hover:bg-neutral-800/80 cursor-pointer sm:p-7"
+                  className="flex w-full items-center justify-between gap-4 p-6 text-start transition-colors hover:bg-neutral-800/80 cursor-pointer sm:p-7"
                 >
                   <span className="font-display styled-font text-lg font-bold text-white sm:text-xl md:text-2xl">
                     {item.question}

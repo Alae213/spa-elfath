@@ -1,4 +1,7 @@
+"use client";
+
 import BidiText from "@/components/ui/BidiText";
+import { useLocale } from "@/i18n/LocaleContext";
 
 interface DescriptionProps {
   commercial: string;
@@ -11,17 +14,19 @@ export default function Description({
   technical,
   usage,
 }: DescriptionProps) {
+  const { dict } = useLocale();
+  const t = dict.pages.product;
   const technicalLines = technical
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
 
   return (
-    <div className="flex flex-col gap-6 text-right">
+    <div className="flex flex-col gap-6 text-start">
       {/* Commercial Description */}
       <div className="flex flex-col gap-2">
         <h3 className="font-display text-lg font-bold text-white">
-          <BidiText text="الوصف التجاري والمزايا" />
+          <BidiText text={t.descriptionCommercialTitle} />
         </h3>
         <p className="text-base leading-relaxed text-white/80">
           <BidiText text={commercial} />
@@ -31,7 +36,7 @@ export default function Description({
       {/* Technical Description */}
       <div className="flex flex-col gap-2">
         <h3 className="font-display text-lg font-bold text-white">
-          <BidiText text="الوصف التقني" />
+          <BidiText text={t.descriptionTechnicalTitle} />
         </h3>
         <ul className="flex flex-col gap-1.5 text-base leading-relaxed text-white/80">
           {technicalLines.map((line, i) => (
@@ -49,7 +54,7 @@ export default function Description({
       {/* Usage Examples */}
       <div className="flex flex-col gap-2">
         <h3 className="font-display text-lg font-bold text-white">
-          <BidiText text="أمثلة الاستخدام والتطبيقات" />
+          <BidiText text={t.descriptionUsageTitle} />
         </h3>
         <p className="text-base leading-relaxed text-white/80">
           <BidiText text={usage} />

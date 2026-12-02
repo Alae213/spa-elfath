@@ -6,11 +6,12 @@ import { WhatsappIcon } from "@hugeicons/core-free-icons";
 import Modal from "@/components/ui/Modal";
 import BidiText from "@/components/ui/BidiText";
 import {
-  CONTACT_GROUPS,
   buildWhatsAppUrl,
   formatPhoneGrouped,
+  getLocalizedContactGroup,
   type ContactGroupId,
 } from "@/data/service_comercial";
+import { useLocale } from "@/i18n/LocaleContext";
 
 interface ContactInquiryModalProps {
   isOpen: boolean;
@@ -27,6 +28,8 @@ export default function ContactInquiryModal({
   groupId,
 }: ContactInquiryModalProps) {
   const [pageUrl, setPageUrl] = useState("");
+  const { locale, dict } = useLocale();
+  const t = dict.pages.product;
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -34,25 +37,21 @@ export default function ContactInquiryModal({
     }
   }, []);
 
-  const group = CONTACT_GROUPS[groupId] || CONTACT_GROUPS.mousse;
+  const group = getLocalizedContactGroup(groupId, locale);
 
   const whatsappMessage = productTitle
-    ? `السلام عليكم، أريد الاستفسار عن: ${productTitle}${pageUrl ? ` - ${pageUrl}` : ""}`
-    : "السلام عليكم، أريد الاستفسار عن منتجاتكم.";
+    ? t.whatsappProductTemplate
+        .replace("{title}", productTitle)
+        .replace("{url}", pageUrl ? ` - ${pageUrl}` : "")
+    : t.whatsappFallback;
 
-  const targetLocations = ["بريكة (Barika)", "الأربعاء (Larbaa)", "وهران (Oran)"];
-
-  const availableBranches = group.branches.filter((b) =>
-    targetLocations.some((loc) => b.name.includes(loc.split(" ")[0]))
-  );
-
-  const displayBranches = availableBranches.length > 0 ? availableBranches : group.branches;
+  const displayBranches = group.branches;
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title="طلب و استفسار"
+      title={t.inquiryModalTitle}
       maxWidthClassName="max-w-4xl"
     >
       <div className="flex flex-col gap-6">
@@ -69,7 +68,7 @@ export default function ContactInquiryModal({
                   <BidiText text={branch.name} />
                 </span>
                 <span className="text-sm font-medium text-white/60">
-                  المصلحة التجارية
+                  {t.commercialServiceLabel}
                 </span>
               </div>
 

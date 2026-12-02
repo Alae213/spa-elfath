@@ -11,16 +11,22 @@ export interface BreadcrumbItem {
 interface FadedHeroProps {
   breadcrumbs?: BreadcrumbItem[];
   videoSrc?: string;
+  videoSources?: string[];
   posterSrc?: string;
 }
 
 export default function FadedHero({
   breadcrumbs,
   videoSrc = SITE.HERO_VIDEO_SRC,
+  videoSources,
   posterSrc = SITE.HERO_POSTER_SRC,
 }: FadedHeroProps) {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const sources = videoSources && videoSources.length > 0 ? videoSources : videoSrc ? [videoSrc] : [];
+  const currentSrc = sources[activeIndex % Math.max(sources.length, 1)] ?? "";
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -30,23 +36,29 @@ export default function FadedHero({
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  const showVideo = !prefersReducedMotion && !videoFailed && Boolean(videoSrc);
+  const showVideo = !prefersReducedMotion && !videoFailed && Boolean(currentSrc);
 
   return (
     <section className="relative flex h-[45vh] w-full flex-col items-center justify-center overflow-hidden bg-black pt-20 md:h-[55vh]">
       {/* Background Video or Fallback Surface */}
       {showVideo ? (
         <video
+          key={currentSrc}
           autoPlay
           muted
-          loop
+          loop={sources.length === 1}
           playsInline
           preload="metadata"
           poster={posterSrc}
+          onEnded={() => {
+            if (sources.length > 1) {
+              setActiveIndex((prev) => (prev + 1) % sources.length);
+            }
+          }}
           onError={() => setVideoFailed(true)}
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-90"
         >
-          <source src={videoSrc} type="video/mp4" />
+          <source src={currentSrc} type="video/mp4" />
         </video>
       ) : (
         <div

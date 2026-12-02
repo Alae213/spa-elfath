@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import BidiText from "@/components/ui/BidiText";
+import { useLocale } from "@/i18n/LocaleContext";
 
 export interface PillOption<T extends string = string> {
   value: T;
@@ -26,13 +27,12 @@ export default function PillFilter<T extends string = string>({
   const scrollRef = useRef<HTMLDivElement>(null);
   const [canScrollStart, setCanScrollStart] = useState(false);
   const [canScrollEnd, setCanScrollEnd] = useState(false);
+  const { dir } = useLocale();
 
   const checkScroll = () => {
     const el = scrollRef.current;
     if (!el) return;
 
-    // In RTL, scrollLeft can be negative or positive depending on browser implementation,
-    // or maxScroll is computed with scrollWidth - clientWidth.
     const maxScroll = el.scrollWidth - el.clientWidth;
     if (maxScroll <= 1) {
       setCanScrollStart(false);
@@ -40,11 +40,14 @@ export default function PillFilter<T extends string = string>({
       return;
     }
 
-    const currentScroll = Math.abs(el.scrollLeft);
-    // At initial rightmost edge (start in RTL), currentScroll is ~ 0
-    setCanScrollStart(currentScroll > 4);
-    // At leftmost edge (end in RTL), currentScroll is ~ maxScroll
-    setCanScrollEnd(currentScroll < maxScroll - 4);
+    if (dir === "rtl") {
+      const currentScroll = Math.abs(el.scrollLeft);
+      setCanScrollStart(currentScroll > 4);
+      setCanScrollEnd(currentScroll < maxScroll - 4);
+    } else {
+      setCanScrollStart(el.scrollLeft > 4);
+      setCanScrollEnd(el.scrollLeft < maxScroll - 4);
+    }
   };
 
   useEffect(() => {
